@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Carin Smolinski · website concept</title>
+<meta name="description" content="Website concept for Carin Smolinski: actress, writer, director and producer in Vancouver. Not her official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/bg/p4-lens.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/ruffle-800.webp" fetchpriority="high">
+<!-- Package 4 · The Lens (2026-12-10). Old Hollywood after the lemo-opuscar `art-deco` grammar (gold keylines on lacquer, everything
+     opens from the centre axis, stepped setbacks, counted dials), in claret + gold, deliberately not Suzan's emerald/arches/ovals/fan.
+     The page is two acts: I · In front of the lens (light: ivory satin, champagne) → a scroll-driven iris that closes on her portrait and
+     reopens on her behind the camera → II · Behind the lens (black lacquer, gold, the Gemini lobby wall) → claret bookings.
+     Hero wow: a gold art-deco cinema lens (Gemini, build/gemini/p4-lens.jpg) whose iris opens on her portrait while the focus ring turns,
+     the picture pulls into focus, and a lacquer title plaque unfolds from the centre with her name in gold.
+     Her rule: only photos of her with blonde hair for headshots/hero/portraits (BTS, posters and press artwork exempt).
+     Limelight + Josefin Sans. Claret on clickables only; gold for lines, laurels and plates. -->
+<style>
+  :root {
+    --ivory: #f6f0e5; --cream: #efe4d0; --champ: #e6d4b5; --ink: #24190f; --ink-soft: #5c4937;
+    --gold: #b48a43; --gold-hi: #ecd393; --gold-lo: #7b5a23;
+    --claret: #7d1833; --claret-hi: #a52a4b; --lacquer: #0c0a08; --lac-2: #15100b; --text-d: #f3ead9; --dim: #bcae96;
+    --goldg: linear-gradient(100deg, #6e4f1c 0%, #b8893c 22%, #f3dc9a 42%, #c3954a 58%, #7a5a24 80%, #b8893c 100%);
+    --display: 'Limelight', 'Didot', serif; --ui: 'Josefin Sans', system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 72px);
+    --s: 10px;
+    --step: polygon(calc(var(--s) * 2) 0, calc(100% - var(--s) * 2) 0, calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s)) var(--s),
+      calc(100% - var(--s)) calc(var(--s) * 2), 100% calc(var(--s) * 2), 100% calc(100% - var(--s) * 2), calc(100% - var(--s)) calc(100% - var(--s) * 2),
+      calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s) * 2) calc(100% - var(--s)), calc(100% - var(--s) * 2) 100%, calc(var(--s) * 2) 100%,
+      calc(var(--s) * 2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s) * 2), 0 calc(100% - var(--s) * 2),
+      0 calc(var(--s) * 2), var(--s) calc(var(--s) * 2), var(--s) var(--s), calc(var(--s) * 2) var(--s));
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--ivory); overflow-x: clip; }
+  html.at-end { background: #2a0812; }
+  body { margin: 0; overflow-x: clip; background: var(--ivory); color: var(--ink); font: 400 17px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.05; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sec { position: relative; padding: clamp(80px, 11vw, 150px) var(--gutter); }
+  .sec > * { position: relative; }
+  .sec > .wall { position: absolute; }
+
+  /* ---------- deco pieces: stepped keyline frame (outer fill, gold line, inner fill), gold text, sparkle rule ---------- */
+  .step { position: relative; clip-path: var(--step); background: var(--gold); padding: 1px; isolation: isolate; }
+  .step::before { content: ''; position: absolute; inset: 1.5px; clip-path: var(--step); background: var(--fill, var(--lacquer)); z-index: -1; }
+  .step::after { content: ''; position: absolute; inset: 6px; clip-path: var(--step); background: var(--fill, var(--lacquer)); z-index: -1; box-shadow: inset 0 0 0 1px rgba(200, 160, 88, .75); }
+  .gold { background: var(--goldg); background-size: 220% 100%; background-position: 0 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); }
+  .rule::before, .rule::after { content: ''; height: 1px; width: clamp(40px, 12vw, 160px); background: linear-gradient(90deg, transparent, currentColor); box-shadow: 0 4px 0 -0.5px rgba(180, 138, 67, .45); }
+  .rule::after { transform: scaleX(-1); }
+  .rule i { width: 12px; height: 12px; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .eyebrow { font: 700 12px/1 var(--ui); letter-spacing: .32em; text-transform: uppercase; }
+  .head { text-align: center; margin: 0 auto clamp(40px, 6vw, 72px); }
+  .head h2 { font-size: clamp(38px, 5.6vw, 76px); letter-spacing: .01em; }
+  .head .rule { margin-top: 18px; }
+  .link { display: inline-flex; align-items: center; gap: 10px; color: var(--claret); font: 700 13px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+          padding: 14px 0 12px; border-bottom: 1.5px solid currentColor; }
+  .link:hover { color: var(--claret-hi); }
+  .dark .link, .link.on-dark { color: var(--gold-hi); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 15px 26px 13px; background: var(--claret); color: #fff6ea;
+         font: 700 13px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer;
+         clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); transition: background .2s; }
+  .btn:hover { background: var(--claret-hi); }
+
+  /* ---------- top bar ---------- */
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 10px var(--gutter); height: 62px;
+         transition: background .4s, color .4s, box-shadow .4s; color: var(--ink); }
+  .bar .cs { font: 400 22px/1 var(--display); text-decoration: none; letter-spacing: .04em; min-width: 44px; min-height: 44px; display: grid; place-items: center; white-space: nowrap; }
+  .bar .cs .mono { display: none; }
+  html:not([data-act="2"]) .bar .cs.gold { background-image: linear-gradient(100deg, #5e4216, #9a7130 45%, #b58a45 60%, #6e4f1c); }
+  .bar nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); }
+  .bar .nr { justify-content: flex-end; }
+  .bar nav a { font: 700 12px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 16px 4px 14px; min-height: 44px; display: inline-flex; align-items: center; opacity: .78; white-space: nowrap; }
+  .bar nav a:hover, .bar nav a.cur { opacity: 1; }
+  .bar nav a.cur { box-shadow: inset 0 -1.5px var(--gold); }
+  .bar nav a.bk { opacity: 1; color: #fff6ea; background: var(--claret); padding: 16px 18px 14px; min-height: 44px; display: inline-flex; align-items: center; box-shadow: none;
+                    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); }
+  .bar.past { background: rgba(246, 240, 229, .93); box-shadow: 0 1px 0 rgba(180, 138, 67, .55), 0 10px 30px rgba(36, 25, 15, .06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  html[data-act="2"] .bar.past { background: rgba(12, 10, 8, .9); color: var(--text-d); box-shadow: 0 1px 0 rgba(180, 138, 67, .6); }
+
+  /* ---------- hero: the lens ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 600px; max-height: 1150px; overflow: hidden;
+          background: #efe5d3 url(assets/bg/p4-satin.webp) 50% 30% / cover no-repeat; }
+  .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 55% 60% at 50% 46%, rgba(255, 248, 232, .55), transparent 70%), radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(84, 58, 28, .32)); }
+  .motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .lens { --L: min(calc(var(--screen, 100svh) * .86), 900px, 92vw); position: absolute; left: 50%; top: calc(var(--screen, 100svh) * .045 + 16px);
+          width: var(--L); height: var(--L); margin-left: calc(var(--L) / -2); z-index: 2; }
+  .lens .shade { position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 24, 8, .42) 78%, rgba(40, 24, 8, .14) 90%, transparent); transform: translateY(3%); }
+  .glass, .iris { position: absolute; left: 23.5%; top: 23.5%; width: 53%; height: 53%; border-radius: 50%; }
+  .glass { overflow: hidden; background: #8e8e8e; }
+  .glass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+  .glass .soft { transition: opacity 1.5s cubic-bezier(.4, 0, .2, 1) .75s; }
+  .glass::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 40px 8px rgba(10, 6, 2, .55); }
+  .iris { overflow: visible; }
+  .iris .bl { fill: url(#blade); }
+  .iris .ed { stroke: #e2c27a; stroke-width: .009; fill: none; }
+  .iris .sp { stroke: rgba(226, 194, 122, .28); stroke-width: .006; fill: none; }
+  .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+  .plaque { --s: 9px; --fill: #0d0a08; position: absolute; left: 50%; top: 79.5%; width: min(80%, 94vw); transform: translateX(-50%); z-index: 3;
+            padding: clamp(14px, 2.1%, 22px) 5% clamp(12px, 1.9%, 20px); text-align: center; transform-origin: 50% 50%; }
+  .plaque h1 { font-size: 56px; letter-spacing: .03em; white-space: nowrap; line-height: 1.12; padding-top: .06em; }
+  .plaque p { margin: 6px 0 0; color: var(--gold-hi); font: 600 clamp(10px, 1.3vw, 13px)/1.3 var(--ui); letter-spacing: .32em; text-transform: uppercase; }
+  .sides { position: absolute; left: 0; right: 0; top: calc(var(--screen, 100svh) * .045 + 16px + min(calc(var(--screen, 100svh) * .86), 900px, 92vw) / 2); z-index: 2; pointer-events: none; }
+  .sides a { pointer-events: auto; position: absolute; top: 0; transform: translateY(-50%); display: grid; gap: 8px; text-decoration: none; color: var(--ink); width: 240px; }
+  .sides a b { font: 400 26px/1 var(--display); color: var(--claret); }
+  .sides a span { font: 700 12px/1.4 var(--ui); letter-spacing: .2em; white-space: nowrap; text-transform: uppercase; }
+  .sides a::after { content: ''; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin-top: 6px; }
+  .sides .l { right: calc(50% + min(calc(var(--screen, 100svh) * .86), 900px, 92vw) / 2 + 10px); text-align: right; }
+  .sides .l::after { background: linear-gradient(270deg, var(--gold), transparent); }
+  .sides .r { left: calc(50% + min(calc(var(--screen, 100svh) * .86), 900px, 92vw) / 2 + 10px); }
+  .sides a:hover b { color: var(--claret-hi); }
+  .hero.noside .sides { display: none; }
+  .hero-end { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; z-index: 3; background: var(--goldg); box-shadow: 0 -1px 0 rgba(60, 40, 10, .5); }
+  .hero-end::after { content: ''; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: rgba(40, 24, 8, .6); }
+  /* intro timeline (JS adds .go; reduced motion = finished state) */
+  .js .hero .ring { opacity: 0; transform: scale(.96) rotate(-22deg); }
+  .js .plaque { opacity: 0; transform: translateX(-50%) scaleX(0); }
+  .js .plaque h1 { clip-path: inset(0 50% 0 50%); }
+  .js .plaque p, .js .sides a { opacity: 0; }
+  .js .hero.go .ring { opacity: 1; transform: none; transition: opacity .35s, transform 1.75s cubic-bezier(.65, 0, .25, 1) .12s; }
+  .js .hero.go .glass .soft { opacity: 0; }
+  .js .hero.go .plaque { opacity: 1; transform: translateX(-50%) scaleX(1); transition: opacity .2s .45s, transform .5s cubic-bezier(.7, 0, .2, 1) .45s; }
+  .js .hero.go .plaque h1 { clip-path: inset(0 0 0 0); transition: clip-path .6s cubic-bezier(.6, 0, .2, 1) .75s; }
+  .js .hero.go .plaque p { opacity: 1; transition: opacity .6s 1.3s; }
+  .js .hero.go .sides a { opacity: 1; transition: opacity .8s 2s; }
+  .hero.sheen .plaque h1 { background-position: 100% 0; transition: background-position 1.4s cubic-bezier(.4, 0, .2, 1); }
+
+  /* ---------- Act I card ---------- */
+  .front { background: radial-gradient(ellipse 70% 80% at 50% 0%, #fffaf0, transparent 70%), var(--ivory); text-align: center; padding-bottom: clamp(60px, 8vw, 100px); }
+  .numeral { --s: 6px; --fill: var(--ivory); display: inline-grid; place-items: center; width: 74px; height: 74px; margin-bottom: 22px;
+             font: 400 30px/1 var(--display); color: var(--claret); }
+  .numeral span { padding-top: 4px; }
+  .front h2 { font-size: clamp(44px, 7.4vw, 108px); }
+  .laurels { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px clamp(20px, 4vw, 60px); margin-top: clamp(44px, 6vw, 70px); }
+  .wreath { display: inline-flex; align-items: center; color: var(--gold); }
+  .wreath svg { height: 96px; width: auto; aspect-ratio: 100 / 160; overflow: visible; flex: none; }
+  .wreath svg.r { transform: scaleX(-1); }
+  .wreath .stem { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .wreath .leaf { fill: currentColor; transform-box: fill-box; transform-origin: 0% 50%; }
+  .wreath p { margin: 0 -16px; display: grid; justify-items: center; gap: 4px; max-width: 128px; text-align: center; color: var(--ink); }
+  .wreath small { font: 700 10px/1.3 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-lo); }
+  .wreath em { font: 400 17px/1.05 var(--display); font-style: normal; }
+  .wreath strong { font: 600 10px/1.35 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .js .wreath:not(.in) .stem { stroke-dashoffset: 1; }
+  .js .wreath .stem { stroke-dasharray: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.45, .1, .3, 1); }
+  .js .wreath:not(.in) .leaf { transform: scale(0); opacity: 0; }
+  .js .wreath .leaf { transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), opacity .3s; transition-delay: calc(.3s + var(--i) * 45ms); }
+
+  /* ---------- the reel ---------- */
+  .reel { background: #e9d9bd url(assets/bg/p4-satin.webp) 50% 45% / cover no-repeat; }
+  .reel::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 46% 62% at 50% 55%, rgba(255, 248, 232, .5), transparent 75%), radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(84, 58, 28, .28)); }
+  .room { --stage: min(calc(var(--screen, 100svh) * .74), 700px); position: relative; display: grid; grid-template-columns: 300px auto 260px;
+          gap: clamp(24px, 4vw, 64px); align-items: center; justify-content: center; max-width: 1320px; margin: 0 auto; }
+  .tabs { display: grid; gap: 10px; }
+  .tab { --s: 6px; --fill: #f8f1e3; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; text-align: left; border: 0; cursor: pointer;
+         padding: 13px 16px; color: var(--ink); font: inherit; min-height: 64px; }
+  .tab .no { font: 400 22px/1 var(--display); color: var(--gold-lo); text-align: center; padding-top: 3px; }
+  .tab b { display: block; font: 700 15px/1.25 var(--ui); }
+  .tab small { color: var(--ink-soft); font-size: 13px; }
+  .tab:hover { --fill: #fffaf0; }
+  .tab.on { --fill: var(--claret); color: #fff6ea; }
+  .tab.on .no { color: var(--gold-hi); }
+  .tab.on small { color: #f0d8c8; }
+  .player { --pw: min(46vw, calc(var(--stage) * .98)); position: relative; height: var(--stage); width: var(--pw); display: flex; align-items: center; justify-content: center; }
+  .surround { --s: 12px; --fill: var(--lacquer); padding: 22px; transition: none; }
+  .screen-frame { --ratio: 608 / 1080; --r: .563; position: relative; aspect-ratio: var(--ratio); width: min(calc(var(--pw) - 44px), calc((var(--stage) - 44px) * var(--r))); height: auto; overflow: hidden; background: #000; }
+  .screen-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid var(--gold-hi); background: rgba(125, 24, 51, .92); color: #fff6ea; cursor: pointer;
+               display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(125, 24, 51, .25); transition: transform .2s, opacity .3s; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 600 12px var(--ui); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; background: rgba(255, 255, 255, .25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--gold-hi); }
+  .rc-time { font: 500 12px var(--ui); color: rgba(255, 255, 255, .78); white-space: nowrap; }
+  .now { text-align: center; margin: 0; }
+  .now small { display: block; margin-bottom: 12px; }
+  .now b { display: block; font: 400 clamp(28px, 2.8vw, 40px)/1.05 var(--display); color: var(--claret); }
+  .now .rule { margin-top: 18px; }
+  .reel .head { margin-bottom: clamp(30px, 4vw, 50px); }
+
+  /* ---------- now showing ---------- */
+  .showing { background: radial-gradient(ellipse 70% 80% at 50% 0%, #fffaf0, transparent 70%), var(--ivory); overflow: hidden; }
+  .bill { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; align-items: end; gap: clamp(20px, 4vw, 60px); max-width: 1000px; margin: 0 auto; }
+  .one { --s: 9px; --fill: #1a120c; padding: 16px; margin: 0; }
+  .one img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
+  .bill .mid { transform: translateY(-40px); }
+  .plate { margin: 18px auto 0; text-align: center; padding: 10px 14px 8px; background: linear-gradient(180deg, #d9b76d, #a87d36); color: #241405; max-width: 92%;
+           clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+  .plate b { display: block; font: 700 14px/1.25 var(--ui); }
+  .plate span { font: 600 11px/1.3 var(--ui); letter-spacing: .16em; text-transform: uppercase; }
+  .bill figure { margin: 0; }
+
+  /* ---------- portraits: a setback skyline (tops step up to the centre, bottoms flush; columns drift at their own depth) ---------- */
+  .portraits { background: #e9d9bd url(assets/bg/p4-satin.webp) 50% 15% / cover no-repeat; padding-bottom: clamp(90px, 12vw, 160px); }
+  .portraits::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 55% at 50% 60%, rgba(255, 248, 232, .45), transparent 75%), radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(84, 58, 28, .28)); }
+  .skyline { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); align-items: end; max-width: 1280px; margin: 0 auto; }
+  .col { display: grid; gap: clamp(12px, 1.6vw, 22px); will-change: transform; }
+  .shot { margin: 0; position: relative; }
+  .shot img { width: 100%; aspect-ratio: var(--ar, 4 / 5); object-fit: cover; object-position: var(--op, 50% 25%); outline: 1px solid rgba(180, 138, 67, .9); outline-offset: 6px; }
+  .shot.tall { --ar: 1 / 2; }
+  .shot figcaption { margin-top: 14px; text-align: center; font: 600 11px/1.3 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+  .crown { display: block; width: 46%; margin: 0 auto 18px; color: var(--gold); }
+
+  /* ---------- credits (Act I close) ---------- */
+  .credits { background: linear-gradient(#eadcc2, #e3d1b0); }
+  .credits .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(26px, 4vw, 64px); max-width: 1200px; margin: 0 auto; }
+  .credits ul { list-style: none; margin: 0; padding: 0; }
+  .credits li { padding: 13px 0 11px; border-bottom: 1px solid rgba(123, 90, 35, .28); }
+  .credits li b { display: block; font: 700 16px/1.3 var(--ui); }
+  .credits li span { font-size: 14px; color: var(--ink-soft); }
+  .credits .list.clip { max-height: 760px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .more-credits { display: block; margin: 18px auto 0; background: none; border: 1.5px solid var(--claret); color: var(--claret); padding: 14px 22px 12px; font: 700 13px var(--ui); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+  .credits .end { text-align: center; margin-top: 40px; }
+
+  /* ---------- the turn: the iris closes on Act I and reopens on Act II ---------- */
+  .turn { position: relative; height: calc(var(--screen, 100svh) * 2.3); background: #e3d1b0; }
+  .turn .anchor { position: absolute; left: 0; top: calc(var(--screen, 100svh) * 1.17 + 64px); }
+  .turn .stage { position: sticky; top: 0; height: var(--screen, 100svh); overflow: hidden; }
+  .turn .day { position: absolute; inset: 0; background: #efe5d3 url(assets/bg/p4-satin-800.webp) 50% 50% / cover; }
+  .turn .night { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 50% at 50% 45%, #2a1e12, var(--lacquer) 70%); opacity: 0; }
+  .turn .lens { --L: min(calc(var(--screen, 100svh) * .7), 680px, 112vw); top: calc(var(--screen, 100svh) * .07 + 28px); }
+  .turn .glass img { transition: none; }
+  .turn .glass .behind { opacity: 0; object-position: 40% 30%; }
+  .turn .cap { position: absolute; left: 0; right: 0; text-align: center; top: calc(var(--screen, 100svh) * .07 + 28px + min(calc(var(--screen, 100svh) * .7), 680px, 112vw) + 18px); z-index: 3; }
+  .turn .cap > div { position: absolute; left: 0; right: 0; top: 0; }
+  .turn .cap .a { color: var(--ink); }
+  .turn .cap .b { opacity: 0; color: var(--text-d); }
+  .turn .cap h2 { font-size: clamp(36px, 5.4vw, 74px); }
+  .turn .cap .eyebrow { display: block; margin-bottom: 14px; color: var(--gold); }
+  .turn .cap .a .eyebrow { color: var(--gold-lo); }
+
+  /* ---------- Act II ---------- */
+  .dark { color: var(--text-d); }
+  .intro { background: var(--lacquer); padding-top: clamp(60px, 7vw, 100px); }
+  .intro .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 100px); align-items: center; max-width: 1240px; margin: 0 auto; }
+  .intro blockquote { margin: 0; font: 400 clamp(30px, 3.6vw, 52px)/1.12 var(--display); }
+  .intro blockquote .gold { display: inline; }
+  .intro cite { display: block; margin-top: 22px; font: 700 12px/1.4 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-style: normal; }
+  .intro .deck { margin: 30px 0 0; max-width: 46ch; color: var(--dim); font-size: 18px; }
+  .prints { position: relative; padding: 0 0 26% 0; }
+  .prints .big { --s: 10px; --fill: #120d09; padding: 16px; margin: 0 0 0 auto; width: 82%; }
+  .prints .big img { width: 100%; aspect-ratio: 1442 / 888; object-fit: cover; object-position: 50% 30%; }
+  .prints .small { --s: 7px; --fill: #120d09; position: absolute; left: 0; bottom: 0; width: 52%; padding: 10px; margin: 0; box-shadow: 0 30px 60px rgba(0, 0, 0, .6); }
+  .prints .small img { width: 100%; aspect-ratio: 1290 / 833; object-fit: cover; }
+  .prints figcaption { position: absolute; right: 0; bottom: 4%; width: 44%; font: 600 11px/1.5 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+
+  .prods { background: var(--lacquer); overflow: hidden; padding-top: clamp(70px, 9vw, 120px); }
+  .wall { position: absolute; left: 0; right: 0; top: -12%; height: 124%; background: url(assets/bg/p4-lobby.webp) 50% 50% / cover; opacity: .55; will-change: transform; }
+  .prods::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--lacquer), transparent 16%, transparent 84%, var(--lac-2)), radial-gradient(ellipse 70% 50% at 50% 50%, transparent 40%, rgba(12, 10, 8, .55)); }
+  .prod > div:not(.art):not(.medallion) { position: relative; }
+  .prod > div:not(.art):not(.medallion)::before { content: ''; position: absolute; inset: -60px -70px; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(10, 8, 6, .94), rgba(10, 8, 6, .82) 62%, transparent); }
+  .prods > :not(.wall) { position: relative; z-index: 1; }
+  .prod { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(30px, 6vw, 96px); align-items: center; max-width: 1180px; margin: 0 auto clamp(90px, 11vw, 150px); }
+  .prod.flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .prod.flip .art { order: 2; }
+  .art { --s: 11px; --fill: #0f0b08; padding: 18px; margin: 0; position: relative; }
+  .art img, .art video { width: 100%; aspect-ratio: var(--ar); object-fit: cover; display: block; background: #000; }
+  .art .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .art.playing .play { display: none; }
+  .prod h3 { font-size: clamp(34px, 4vw, 58px); }
+  .prod .jobs { display: block; margin: 0 0 16px; color: var(--gold); }
+  .prod p { color: var(--dim); max-width: 50ch; margin: 18px 0 0; }
+  .dials { display: flex; flex-wrap: wrap; gap: 18px 30px; margin-top: 30px; }
+  .dial { width: 132px; text-align: center; }
+  .dial svg { width: 132px; height: 92px; overflow: visible; }
+  .dial .tr { fill: none; stroke: rgba(180, 138, 67, .25); stroke-width: 6; }
+  .dial .val { fill: none; stroke: url(#goldline); stroke-width: 6; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.3, .1, .2, 1); }
+  .dial .tk { stroke: rgba(236, 211, 147, .55); stroke-width: 1.2; }
+  .dial .nd { stroke: var(--gold-hi); stroke-width: 2; stroke-linecap: round; transform-origin: 66px 74px; transform: rotate(-90deg); transition: transform 1.6s cubic-bezier(.3, .1, .2, 1); }
+  .dial.in .val { stroke-dashoffset: calc(1 - var(--f)); }
+  .dial.in .nd { transform: rotate(calc(-90deg + var(--f) * 180deg)); }
+  .dial b { display: block; margin-top: -26px; font: 400 30px/1 var(--display); }
+  .dial span { display: block; margin-top: 8px; font: 700 11px/1.35 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  .award { display: flex; align-items: center; gap: 14px; margin-top: 30px; color: var(--gold-hi); font: 600 13px/1.45 var(--ui); letter-spacing: .1em; text-transform: uppercase; }
+  .award::before { content: ''; flex: none; width: 34px; height: 34px; background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 24px 0 0; font-size: 15px; }
+  .facts dt { font: 700 11px/1.9 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .facts dd { margin: 0; color: var(--text-d); }
+  .medallion { --s: 12px; --fill: #110c08; padding: clamp(26px, 4vw, 46px) 12px; text-align: center; }
+  .medallion .laurels { margin-top: 0; gap: 10px 8px; }
+  .medallion .wreath p { color: var(--text-d); }
+  .medallion .wreath small { color: var(--gold); }
+  .medallion .wreath strong { color: var(--dim); }
+  .medallion .eyebrow { display: block; color: var(--gold); margin-bottom: 22px; }
+
+  .slate { background: radial-gradient(ellipse 60% 70% at 50% 40%, #241a10, var(--lac-2) 70%); }
+  .directory { --s: 14px; --fill: #0e0b09; max-width: 1060px; margin: 0 auto; padding: clamp(30px, 4vw, 56px) clamp(22px, 4vw, 60px); }
+  .directory .hd { text-align: center; margin-bottom: 26px; }
+  .directory .hd b { font: 400 clamp(26px, 3vw, 38px)/1 var(--display); }
+  .directory .hd .eyebrow { display: block; margin-top: 12px; color: var(--gold); }
+  .directory ol { list-style: none; margin: 0; padding: 0; counter-reset: d; }
+  .directory li { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px 22px; align-items: baseline; padding: 15px 4px 12px; border-top: 1px dashed rgba(180, 138, 67, .35); }
+  .directory li b { font: 700 17px/1.3 var(--ui); color: var(--gold-hi); letter-spacing: .04em; }
+  .directory li span { font-size: 15px; color: var(--text-d); }
+  .directory li small { font-size: 13.5px; color: var(--dim); }
+  .directory .ft { margin-top: 26px; text-align: center; }
+
+  .press { background: var(--lacquer); overflow: hidden; }
+  .press .wall { opacity: .4; }
+  .press::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--lac-2), transparent 20%, transparent 80%, var(--lacquer)); }
+  .press > :not(.wall) { position: relative; z-index: 1; }
+  .clips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 34px); align-items: end; max-width: 1240px; margin: 0 auto; }
+  .clipping { margin: 0; }
+  .clipping .art { padding: 12px; --s: 8px; }
+  .clipping:nth-child(2) { transform: translateY(-56px); } .clipping:nth-child(3) { transform: translateY(-28px); }
+  .clipping .plate { max-width: 100%; }
+  .clipping .plate span { display: block; margin-top: 3px; letter-spacing: .1em; text-transform: none; font-size: 12px; font-weight: 600; }
+
+  /* ---------- casting & bookings: one screen, claret ---------- */
+  .book { position: relative; height: var(--screen, 100vh); min-height: 0; overflow: hidden; color: #fff3e2;
+          background: #3a0a17 url(assets/bg/p4-claret.webp) 50% 50% / cover no-repeat; display: flex; flex-direction: column; justify-content: center; padding: 70px var(--gutter) 0; }
+  .book::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 70% at 72% 50%, rgba(255, 200, 150, .14), transparent 70%), linear-gradient(90deg, rgba(20, 3, 8, .6), transparent 60%); pointer-events: none; }
+  .book .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 50%; margin: 0; }
+  .book .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+                  -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .book .copy { position: relative; z-index: 1; max-width: 620px; }
+  .book h2 { font-size: clamp(42px, 5.8vw, 86px); }
+  .book .eyebrow { display: block; color: var(--gold-hi); margin-bottom: 20px; }
+  .book .mail { display: inline-block; margin-top: 28px; font: 400 clamp(22px, 2.6vw, 34px)/1.2 var(--display); color: #fff3e2; text-decoration: none; border-bottom: 1.5px solid var(--gold); padding: 8px 0 8px; word-break: break-all; }
+  .book .mail:hover { color: var(--gold-hi); }
+  .book .where { margin: 22px 0 0; color: #e8cfc3; }
+  .socials { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; }
+  .socials a { font: 700 12px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--gold-hi); padding: 15px 0 12px; border-bottom: 1px solid rgba(236, 211, 147, .5); }
+  .socials a:hover { color: #fff; }
+  .book .btn { margin-top: 34px; background: #f3e4c4; color: var(--claret); }
+  .book .btn:hover { background: #fff; }
+  .colophon { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 1; margin: 0; font-size: 13px; color: #d9b9b0; }
+  .colophon a { color: #f1d9a8; }
+
+  /* lightbox (carin.js) */
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(12, 6, 4, .95); }
+  .lightbox img { max-width: 92vw; max-height: 88vh; width: auto; outline: 1px solid var(--gold); outline-offset: 8px; }
+  .lightbox button { position: fixed; top: 50%; background: none; border: 0; color: #fff; font: 300 54px/1 var(--ui); cursor: pointer; padding: 10px 18px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; } .lb-close { top: 14px !important; right: 10px; font-size: 40px !important; }
+
+  [data-rise] { transition: opacity .9s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .js [data-rise]:not(.in) { opacity: 0; transform: translateY(34px); }
+
+  /* ---------- tablet ---------- */
+  @media (max-width: 1100px) {
+    .room { grid-template-columns: minmax(230px, 300px) auto; }
+    .now { grid-column: 1 / -1; }
+    .bar nav .x1 { display: none; }
+  }
+  @media (max-width: 900px) {
+    .bar { grid-template-columns: auto 1fr; gap: 10px; }
+    .bar .nl { display: none; }
+    .bar .cs { place-items: center start; font-size: 19px; }
+    .room { grid-template-columns: 1fr; justify-items: center; }
+    .room .tabs { order: 2; width: 100%; max-width: 520px; }
+    .room { --stage: min(calc(var(--screen, 100svh) * .64), 620px); }
+    .player { --pw: min(calc(100vw - var(--gutter) * 2), 640px); }
+    .now { order: 1; }
+    .skyline { grid-template-columns: 1fr 1fr; align-items: start; }
+    .col { transform: none !important; }
+    .col.c3 { grid-column: 1 / -1; grid-row: 1; width: 72%; justify-self: center; }
+    .col.c2, .col.c4 { margin-top: 40px; }
+    .shot.tall { --ar: 4 / 5; }
+    .credits .list { grid-template-columns: 1fr 1fr; }
+    .intro .wrap, .prod, .prod.flip { grid-template-columns: 1fr; }
+    .prod.flip .art { order: 0; }
+    .prod .art, .prints { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
+    .medallion { max-width: 560px; margin: 0 auto; width: 100%; }
+    .clips { grid-template-columns: 1fr 1fr; gap: 40px 18px; }
+    .clipping:nth-child(n) { transform: none; }
+    .clipping:nth-child(even) { margin-top: 40px; }
+    .directory li { grid-template-columns: 1fr; gap: 2px; }
+    .bar nav .x2 { display: none; }
+  }
+  /* ---------- phones ---------- */
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    .hero { min-height: 520px; }
+    .lens { --L: min(150vw, calc(var(--screen, 100svh) * .95)); top: calc(76px + 4px - var(--L) * .2427); }
+    .plaque { top: calc(76.5% + 2px); width: min(94vw, 470px); }
+    .plaque p { font-size: 10px; letter-spacing: .13em; white-space: nowrap; }
+    .sides { top: auto; bottom: calc(var(--screen, 100svh) * .045 + 18px); display: flex; justify-content: center; gap: 28px; }
+    .sides a { position: static; transform: none; width: auto; gap: 4px; text-align: center !important; padding: 6px 4px; }
+    .sides a b { font-size: 20px; }
+    .sides a span { font-size: 10.5px; letter-spacing: .18em; }
+    .sides a::after { display: none; }
+    .credits .list { grid-template-columns: 1fr; }
+    .bill { grid-template-columns: 1fr 1fr; gap: 26px 16px; }
+    .bill .mid { transform: none; grid-column: 1 / -1; grid-row: 1; width: 70%; justify-self: center; }
+    .one { padding: 10px; --s: 7px; }
+    .plate b { font-size: 13px; }
+    .turn .lens { --L: min(118vw, calc(var(--screen, 100svh) * .62)); top: calc(var(--screen, 100svh) * .06 + 40px); }
+    .turn .cap { top: calc(var(--screen, 100svh) * .06 + 54px + min(118vw, calc(var(--screen, 100svh) * .62))); }
+    .prints { padding-bottom: 44%; }
+    .prints figcaption { width: 36%; }
+    .prints .small { width: 58%; }
+    .dial { width: 104px; } .dial svg { width: 104px; height: 74px; } .dial b { font-size: 24px; margin-top: -20px; }
+    .clips { grid-template-columns: 1fr 1fr; }
+    .book { justify-content: flex-start; padding-top: 86px; }
+    .book .ph { left: 0; right: 0; top: auto; width: auto; height: 46%; bottom: 0; }
+    .book .ph img { -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); object-position: 50% 20%; }
+    .book .mail { margin-top: 18px; font-size: min(21px, 5.6vw); word-break: normal; }
+    .socials { margin-top: 18px; gap: 4px 22px; }
+    .book .btn { margin-top: 18px; }
+    .book .where { margin-top: 12px; }
+    .colophon { font-size: 12px; color: #f0dccf; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+    .bar:not(.past) { background: linear-gradient(rgba(246, 240, 229, .92), rgba(246, 240, 229, .55) 70%, transparent); }
+    .bar nav { gap: 16px; }
+    .bar nav a { white-space: nowrap; font-size: 11px; letter-spacing: .16em; }
+  }
+  @media (max-width: 420px) {
+    .bar .cs .full { display: none; } .bar .cs .mono { display: inline; }
+    .bar nav .x3 { display: none; }
+  }
+  @media (max-width: 359px) {
+    .bar nav a[href="#behind"] { display: none; }
+    .sides { gap: 18px; }
+    .laurels .wreath svg { height: 80px; }
+  }
+  @media (max-height: 640px) and (max-width: 700px) {
+    .book .ph { height: 36%; }
+    .book h2 { font-size: 38px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .hero .ring, .js .plaque, .js .plaque p, .js .sides a { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .js .plaque { transform: translateX(-50%) !important; }
+    .js .plaque h1 { clip-path: none !important; }
+    .glass .soft { display: none; }
+    .js [data-rise]:not(.in) { opacity: 1; transform: none; }
+    .js .wreath:not(.in) .leaf { transform: none; opacity: 1; } .js .wreath:not(.in) .stem { stroke-dashoffset: 0; }
+    .dial .val, .dial .nd { transition: none; }
+    .turn { height: var(--screen, 100svh); } .turn .anchor { top: 0; }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+  /* Iris: N blades, each the half-plane beyond a line tangent to the aperture circle (radius a, 0..1.1 of the hole), so the
+     opening is a regular N-gon. Gold on the aperture edges, faint gold on each blade's overlapping edge (the spiral). */
+  window.iris = (svg, a, rot) => {
+    const N = 9, T = Math.tan(Math.PI / N), g = svg.querySelector('.blades');
+    if (!g.children.length) { let h = ''; for (let k = 0; k < N; k++) h += '<polygon class="bl"/>'; for (let k = 0; k < N; k++) h += '<line class="sp"/><line class="ed"/>'; g.innerHTML = h; }
+    const ps = g.querySelectorAll('.bl'), sps = g.querySelectorAll('.sp'), eds = g.querySelectorAll('.ed');
+    const f = n => n.toFixed(4);
+    for (let k = 0; k < N; k++) {
+      const th = rot + k * 2 * Math.PI / N, nx = Math.cos(th), ny = Math.sin(th), tx = -ny, ty = nx;
+      const px = a * nx, py = a * ny, s0 = -a * T - .25 * a - .02, L = 2.6, H = 2.6, e = a * T;
+      const P = (s, h) => f(px + tx * s + nx * h) + ',' + f(py + ty * s + ny * h);
+      ps[k].setAttribute('points', [P(s0, 0), P(L, 0), P(L, H), P(s0, H)].join(' '));
+      const ed = eds[k], sp = sps[k];
+      ed.setAttribute('x1', f(px - tx * e)); ed.setAttribute('y1', f(py - ty * e)); ed.setAttribute('x2', f(px + tx * e)); ed.setAttribute('y2', f(py + ty * e));
+      sp.setAttribute('x1', f(px + tx * e)); sp.setAttribute('y1', f(py + ty * e)); sp.setAttribute('x2', f(px + tx * 1.6)); sp.setAttribute('y2', f(py + ty * 1.6));
+    }
+  };
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d251c"/><stop offset=".45" stop-color="#120e0a"/><stop offset="1" stop-color="#050403"/></linearGradient>
+    <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6526"/><stop offset=".5" stop-color="#f0d690"/><stop offset="1" stop-color="#b8893c"/></linearGradient>
+    <clipPath id="hole" clipPathUnits="userSpaceOnUse"><circle r="1"/></clipPath>
+  </defs>
+</svg>
+
+<header class="bar" id="bar">
+  <nav class="nl" aria-label="Act I">
+    <a href="#reel">Reel</a>
+    <a href="#portraits" class="x2">Portraits</a>
+    <a href="#credits" class="x1">Credits</a>
+  </nav>
+  <a class="cs gold" href="#top" aria-label="Carin Smolinski, back to top"><span class="full">Carin Smolinski</span><span class="mono">CS</span></a>
+  <nav class="nr" aria-label="Act II">
+    <a href="#behind">Behind the lens</a>
+    <a href="#press" class="x1">Press</a>
+    <a href="#contact" class="bk">Bookings</a>
+  </nav>
+</header>
+
+<section class="hero" id="top" data-act="1">
+  <canvas class="motes" aria-hidden="true"></canvas>
+  <div class="lens">
+    <div class="shade"></div>
+    <div class="glass">
+      <img class="sharp" src="assets/photos/ruffle-800.webp" srcset="assets/photos/ruffle-800.webp 800w, assets/photos/ruffle.webp 1139w" sizes="(max-width: 700px) 80vw, 480px" alt="Carin Smolinski, portrait in a white ruffled top" fetchpriority="high">
+      <img class="soft" src="assets/photos/ruffle-soft.webp" alt="">
+    </div>
+    <svg class="iris" viewBox="-1 -1 2 2" aria-hidden="true"><g clip-path="url(#hole)"><g class="blades"></g></g></svg>
+    <img class="ring" src="assets/bg/p4-lens.webp" srcset="assets/bg/p4-lens-600.webp 600w, assets/bg/p4-lens.webp 956w" sizes="(max-width: 700px) 150vw, 860px" alt="">
+    <div class="plaque step">
+      <h1 class="gold">Carin Smolinski</h1>
+      <p>Actress · Writer · Director · Producer</p>
+    </div>
+  </div>
+  <div class="sides">
+    <a class="l" href="#front"><b>I</b><span>In front of the lens</span></a>
+    <a class="r" href="#behind"><b>II</b><span>Behind the lens</span></a>
+  </div>
+  <div class="hero-end"></div>
+</section>
+<script>
+  (() => { const h = document.querySelector('.hero'), svg = h.querySelector('.iris');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    iris(svg, reduce ? 1.12 : 0, 0); })();
+</script>
+
+<!-- ================= ACT I · IN FRONT OF THE LENS ================= -->
+<section class="sec front" id="front" data-act="1">
+  <div class="numeral step"><span>I</span></div>
+  <h2>In front of the lens</h2>
+  <div class="rule" style="margin-top:22px"><i></i></div>
+  <div class="laurels">
+    <div class="wreath" data-in><p><small>Winner</small><em>Best Actress</em><strong>Butterfly Wings · Vancouver Indie Short Fest</strong></p></div>
+    <div class="wreath" data-in><p><small>Nominee</small><em>Best Matriarch</em><strong>Vertical Drama Love Fan Awards</strong></p></div>
+    <div class="wreath" data-in><p><small>Nominee</small><em>Lady Regent</em><strong>The Verties 2026</strong></p></div>
+  </div>
+</section>
+
+<section class="sec reel" id="reel" data-act="1" data-nav="reel">
+  <div class="head"><h2>The reel</h2><div class="rule"><i></i></div></div>
+  <div class="room" data-screen>
+    <div class="tabs">
+      <button class="tab step on" aria-pressed="true" data-src="assets/video/vertical-reel.mp4" data-poster="assets/photos/poster-vertical-reel.webp" data-ratio="608 / 1080" data-title="Demo reel"><span class="no">1</span><span><b>Demo reel</b><small>vertical series · 2:50</small></span></button>
+      <button class="tab step" aria-pressed="false" data-src="assets/video/desires-die-hard.mp4" data-poster="assets/photos/poster-desires-die-hard.webp" data-ratio="608 / 1080" data-title="Desires Die Hard"><span class="no">2</span><span><b>Desires Die Hard</b><small>as Mrs. Macmillan · 0:49</small></span></button>
+      <button class="tab step" aria-pressed="false" data-src="assets/video/ceos-forgotten-bride.mp4" data-poster="assets/photos/poster-ceos-forgotten-bride.webp" data-ratio="608 / 1080" data-title="The CEO's Forgotten Bride"><span class="no">3</span><span><b>The CEO's Forgotten Bride</b><small>as Cathy Diesel · 0:42</small></span></button>
+      <button class="tab step" aria-pressed="false" data-src="assets/video/ill-be-missing-you.mp4" data-poster="assets/photos/poster-ill-be-missing-you.webp" data-ratio="16 / 9" data-title="I'll Be Missing You"><span class="no">4</span><span><b>I'll Be Missing You</b><small>widescreen scene · 0:20</small></span></button>
+      <button class="tab step" aria-pressed="false" data-src="assets/video/dead-fish.mp4" data-poster="assets/photos/poster-dead-fish.webp" data-ratio="16 / 9" data-title="Dead Fish"><span class="no">5</span><span><b>Dead Fish</b><small>widescreen scene · 0:28</small></span></button>
+    </div>
+    <div class="player">
+      <div class="surround step"><div class="screen-frame">
+        <video src="assets/video/vertical-reel.mp4" poster="assets/photos/poster-vertical-reel.webp" preload="none" playsinline></video>
+        <button class="screen-go" aria-label="Play the demo reel"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+      </div></div>
+    </div>
+    <p class="now" aria-live="polite"><small class="eyebrow" style="color:var(--gold-lo)">Now playing</small><b data-now>Demo reel</b><span class="rule"><i></i></span></p>
+  </div>
+</section>
+
+<section class="sec showing" id="showing" data-act="1" data-nav="reel">
+  <div class="head"><h2>Now showing</h2><div class="rule"><i></i></div></div>
+  <div class="bill">
+    <figure data-rise>
+      <div class="one step"><img src="assets/posters/till-we-meet-again-800.webp" srcset="assets/posters/till-we-meet-again-400.webp 400w, assets/posters/till-we-meet-again-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" style="--ar: 1280 / 1659" alt="Till We Meet Again poster" loading="lazy"></div>
+      <figcaption class="plate"><b>Till We Meet Again</b><span>as Diane Salem · 2025</span></figcaption>
+    </figure>
+    <figure class="mid" data-rise>
+      <div class="one step"><img src="assets/posters/mr-governor-let-go-of-our-baby-800.webp" srcset="assets/posters/mr-governor-let-go-of-our-baby-400.webp 400w, assets/posters/mr-governor-let-go-of-our-baby-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" style="--ar: 1080 / 1920" alt="Mr. Governor, Let Go of Our Baby poster" loading="lazy"></div>
+      <figcaption class="plate"><b>Mr. Governor, Let Go of Our Baby</b><span>as Vanessa Foster · 2025</span></figcaption>
+    </figure>
+    <figure data-rise>
+      <div class="one step"><img src="assets/posters/you-fired-a-genius-surgeon-800.webp" srcset="assets/posters/you-fired-a-genius-surgeon-400.webp 400w, assets/posters/you-fired-a-genius-surgeon-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" style="--ar: 1080 / 1440" alt="You Fired a Genius Surgeon poster" loading="lazy"></div>
+      <figcaption class="plate"><b>You Fired a Genius Surgeon</b><span>as Katherine Vale · 2025</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec portraits" id="portraits" data-act="1">
+  <div class="head"><h2>Portraits</h2><div class="rule"><i></i></div></div>
+  <div class="skyline" data-gallery>
+    <div class="col c1" data-par=".14">
+      <figure class="shot"><img src="assets/photos/pro-blue-800.webp" srcset="assets/photos/pro-blue-400.webp 400w, assets/photos/pro-blue-800.webp 800w, assets/photos/pro-blue.webp 1067w" sizes="(max-width: 900px) 46vw, 240px" data-full="assets/photos/pro-blue.webp" style="--ar: 4 / 7.4; --op: 50% 30%" alt="Carin Smolinski in a pale blue sweater and pearls" loading="lazy"></figure>
+    </div>
+    <div class="col c2" data-par=".07">
+      <figure class="shot"><img src="assets/photos/pro-red-800.webp" srcset="assets/photos/pro-red-400.webp 400w, assets/photos/pro-red-800.webp 800w, assets/photos/pro-red.webp 1067w" sizes="(max-width: 900px) 46vw, 240px" data-full="assets/photos/pro-red.webp" style="--ar: 4 / 5.4; --op: 50% 22%" alt="Carin Smolinski in a red jacket" loading="lazy"></figure>
+      <figure class="shot"><img src="assets/photos/pro-cream-800.webp" srcset="assets/photos/pro-cream-400.webp 400w, assets/photos/pro-cream-800.webp 800w, assets/photos/pro-cream.webp 1131w" sizes="(max-width: 900px) 46vw, 240px" data-full="assets/photos/pro-cream.webp" style="--ar: 4 / 5; --op: 50% 30%" alt="Carin Smolinski in a cream knit, warm light" loading="lazy"></figure>
+    </div>
+    <div class="col c3" data-par="0">
+      <svg class="crown" viewBox="0 0 120 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M60 4 L60 66 M44 66 L44 30 L52 30 L52 18 L60 10 L68 18 L68 30 L76 30 L76 66 M28 66 L28 46 L36 46 L36 38 L44 38 M92 66 L92 46 L84 46 L84 38 L76 38 M8 66 L112 66"/>
+      </svg>
+      <figure class="shot tall"><img src="assets/photos/pro-dress-800.webp" srcset="assets/photos/pro-dress-400.webp 400w, assets/photos/pro-dress-800.webp 800w, assets/photos/pro-dress.webp 1024w" sizes="(max-width: 900px) 72vw, 320px" data-full="assets/photos/pro-dress.webp" style="--op: 50% 0%" alt="Carin Smolinski in a black dress, hand on hip" loading="lazy"></figure>
+    </div>
+    <div class="col c4" data-par=".07">
+      <figure class="shot"><img src="assets/photos/pro-dark-800.webp" srcset="assets/photos/pro-dark-400.webp 400w, assets/photos/pro-dark-800.webp 800w, assets/photos/pro-dark.webp 1024w" sizes="(max-width: 900px) 46vw, 240px" data-full="assets/photos/pro-dark.webp" style="--ar: 4 / 5.4; --op: 50% 22%" alt="Carin Smolinski in a black top, warm light" loading="lazy"></figure>
+      <figure class="shot"><img src="assets/photos/pro-denim-800.webp" srcset="assets/photos/pro-denim-400.webp 400w, assets/photos/pro-denim-800.webp 800w, assets/photos/pro-denim.webp 1082w" sizes="(max-width: 900px) 46vw, 240px" data-full="assets/photos/pro-denim.webp" style="--ar: 4 / 5; --op: 50% 30%" alt="Carin Smolinski in a denim jacket" loading="lazy"></figure>
+    </div>
+    <div class="col c5" data-par=".14">
+      <figure class="shot"><img src="assets/photos/pro-velvet-800.webp" srcset="assets/photos/pro-velvet-400.webp 400w, assets/photos/pro-velvet-800.webp 800w, assets/photos/pro-velvet.webp 1067w" sizes="(max-width: 900px) 46vw, 240px" data-full="assets/photos/pro-velvet.webp" style="--ar: 4 / 7.4; --op: 50% 30%" alt="Carin Smolinski in navy velvet and drop earrings" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec credits" id="credits" data-act="1">
+  <div class="head"><h2>Credits</h2><div class="rule"><i></i></div></div>
+  <div class="list" data-list></div>
+  <p class="end"><a class="link" href="assets/carin-smolinski-resume.pdf" download>Download the résumé</a></p>
+</section>
+
+<!-- ================= THE TURN ================= -->
+<section class="turn" id="turn" aria-label="Behind the lens" data-nav="behind">
+  <span id="behind" class="anchor"></span>
+  <div class="stage">
+    <div class="day"></div>
+    <div class="night"></div>
+    <div class="lens">
+      <div class="shade"></div>
+      <div class="glass">
+        <img class="front-ph" src="assets/photos/ruffle-800.webp" alt="" loading="lazy">
+        <img class="behind" src="assets/photos/directing-800.webp" alt="Carin Smolinski directing Tides of Desire, Costa Rica" loading="lazy">
+      </div>
+      <svg class="iris" viewBox="-1 -1 2 2" aria-hidden="true"><g clip-path="url(#hole)"><g class="blades"></g></g></svg>
+      <img class="ring" src="assets/bg/p4-lens-600.webp" srcset="assets/bg/p4-lens-600.webp 600w, assets/bg/p4-lens.webp 956w" sizes="(max-width: 700px) 118vw, 680px" alt="" loading="lazy">
+    </div>
+    <div class="cap">
+      <div class="a"><span class="eyebrow">End of Act I</span><h2>In front of the lens</h2></div>
+      <div class="b"><span class="eyebrow">Act II</span><h2 class="gold">Behind the lens</h2></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACT II · BEHIND THE LENS ================= -->
+<section class="sec intro dark" data-act="2" data-nav="behind">
+  <div class="wrap">
+    <div data-rise>
+      <blockquote><span class="gold">“Compelling storytelling doesn’t require the degradation of women.”</span></blockquote>
+      <cite>Carin Smolinski, on directing</cite>
+      <p class="deck">Writer, director and independent producer. Through her company, WEC Films, she makes vertical dramas with real roles for mature women, and sells them to platforms around the world.</p>
+    </div>
+    <div class="prints" data-rise>
+      <figure class="big step"><img src="assets/photos/onset-rig-800.webp" srcset="assets/photos/onset-rig-800.webp 800w, assets/photos/onset-rig.webp 1442w" sizes="(max-width: 900px) 90vw, 460px" data-full="assets/photos/onset-rig.webp" alt="Carin Smolinski on a microdrama set beside the camera rig" loading="lazy"></figure>
+      <figure class="small step"><img src="assets/photos/sunset-800.webp" alt="Camera set up on the beach at sunset" loading="lazy"></figure>
+      <figcaption>On set beside the camera, and the last light of the day on the Tides of Desire set.</figcaption>
+    </div>
+  </div>
+</section>
+
+<section class="sec prods dark" id="productions" data-act="2" data-nav="behind">
+  <div class="wall" data-wall></div>
+  <div class="head"><h2 class="gold">The productions</h2><div class="rule"><i></i></div></div>
+
+  <article class="prod">
+    <figure class="art step" data-rise><img src="assets/posters/tides-of-desire-800.webp" style="--ar: 1440 / 1935" alt="Tides of Desire poster" loading="lazy"></figure>
+    <div data-rise>
+      <span class="jobs eyebrow">Writer · Director · Producer</span>
+      <h3>Tides of Desire</h3>
+      <p>A 50-episode romantic microdrama shot in Costa Rica, written, directed, produced and independently financed by Carin, with an international cast and crew. She also plays Mrs. Roper.</p>
+      <div class="dials">
+        <div class="dial" style="--f: .82" data-count="50"><svg viewBox="0 0 132 92" aria-hidden="true"><path class="tr" d="M14 74 A52 52 0 0 1 118 74"/><path class="val" pathLength="1" d="M14 74 A52 52 0 0 1 118 74"/><line class="nd" x1="66" y1="74" x2="66" y2="34"/></svg><b data-n="50">50</b><span>episodes</span></div>
+        <div class="dial" style="--f: .55" data-count="4"><svg viewBox="0 0 132 92" aria-hidden="true"><path class="tr" d="M14 74 A52 52 0 0 1 118 74"/><path class="val" pathLength="1" d="M14 74 A52 52 0 0 1 118 74"/><line class="nd" x1="66" y1="74" x2="66" y2="34"/></svg><b data-n="4">4</b><span>platforms licensed</span></div>
+        <div class="dial" style="--f: .96"><svg viewBox="0 0 132 92" aria-hidden="true"><path class="tr" d="M14 74 A52 52 0 0 1 118 74"/><path class="val" pathLength="1" d="M14 74 A52 52 0 0 1 118 74"/><line class="nd" x1="66" y1="74" x2="66" y2="34"/></svg><b data-n="5.3" data-suf="M+">5.3M+</b><span>TikTok views</span></div>
+      </div>
+      <p class="award">Best Cinematography · Indiana Wilson<br>Apollo Awards, Los Angeles</p>
+    </div>
+  </article>
+
+  <article class="prod flip">
+    <figure class="art step" data-trailer>
+      <img src="assets/photos/yc-poster-800.webp" style="--ar: 940 / 1266" alt="Young Cowboy vs. My First Love key art" loading="lazy">
+      <button class="btn play" type="button">Play the trailer</button>
+    </figure>
+    <div data-rise>
+      <span class="jobs eyebrow">Creator · Writer · Producer</span>
+      <h3>Young Cowboy vs. My First Love</h3>
+      <p>A woman returns to the ranch she left decades ago and finds herself torn between the first love she never forgot and a younger cowboy who knows exactly what he wants. Created, written, produced and independently financed by Carin.</p>
+      <div class="dials">
+        <div class="dial" style="--f: .74"><svg viewBox="0 0 132 92" aria-hidden="true"><path class="tr" d="M14 74 A52 52 0 0 1 118 74"/><path class="val" pathLength="1" d="M14 74 A52 52 0 0 1 118 74"/><line class="nd" x1="66" y1="74" x2="66" y2="34"/></svg><b data-n="41">41</b><span>episodes</span></div>
+        <div class="dial" style="--f: .9"><svg viewBox="0 0 132 92" aria-hidden="true"><path class="tr" d="M14 74 A52 52 0 0 1 118 74"/><path class="val" pathLength="1" d="M14 74 A52 52 0 0 1 118 74"/><line class="nd" x1="66" y1="74" x2="66" y2="34"/></svg><b data-n="120" data-suf="K">120K</b><span>TikTok views in 24 hours</span></div>
+      </div>
+      <dl class="facts">
+        <dt>Starring</dt><dd>Carin Smolinski, Steven Morana, Mark James</dd>
+        <dt>Filmed</dt><dd>Pemberton, British Columbia · WEC Films</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="medallion step" data-rise>
+      <span class="eyebrow">Butterfly Wings · short film, 2024</span>
+      <div class="laurels">
+        <div class="wreath" data-in><p><small>Winner</small><em>Best Director</em></p></div>
+        <div class="wreath" data-in><p><small>Winner</small><em>Best First-Time Director</em></p></div>
+        <div class="wreath" data-in><p><small>Winner</small><em>Best Women Short</em></p></div>
+      </div>
+    </div>
+    <div data-rise>
+      <span class="jobs eyebrow">Writer · Director · Producer</span>
+      <h3>Butterfly Wings</h3>
+      <p>Her first film as a director: written, directed and produced by Carin, who also plays Miss Lulu. It won her Best Director and Best First-Time Director, and Best Actress for her performance.</p>
+    </div>
+  </article>
+</section>
+
+<section class="sec slate dark" id="slate" data-act="2" data-nav="behind">
+  <div class="directory step" data-rise>
+    <div class="hd"><b class="gold">The slate</b><span class="eyebrow">WEC Films · Vancouver</span></div>
+    <ol data-behind></ol>
+    <p class="ft"><a class="link" href="mailto:carinsmolinski@gmail.com?subject=Distribution%20%26%20licensing%20(WEC%20Films)">Distribution &amp; licensing</a></p>
+  </div>
+</section>
+
+<section class="sec press dark" id="press" data-act="2">
+  <div class="wall" data-wall style="background-position: 50% 30%"></div>
+  <div class="head"><h2 class="gold">In the press</h2><div class="rule"><i></i></div></div>
+  <div class="clips" data-gallery>
+    <figure class="clipping" data-rise><div class="art step"><img src="assets/photos/cover-800.webp" srcset="assets/photos/cover-400.webp 400w, assets/photos/cover-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" data-full="assets/photos/cover.webp" style="--ar: 4 / 5" alt="Eyes on Hollywood magazine cover with Carin Smolinski" loading="lazy"></div>
+      <figcaption class="plate"><b>Eyes on Hollywood</b><span>Cover story, March 2026</span></figcaption></figure>
+    <figure class="clipping" data-rise><div class="art step"><img src="assets/photos/panel-800.webp" srcset="assets/photos/panel-400.webp 400w, assets/photos/panel-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" data-full="assets/photos/panel.webp" style="--ar: 4 / 5; --op: 50% 40%" alt="Carin Smolinski speaking on a festival panel" loading="lazy"></div>
+      <figcaption class="plate"><b>Whistler Film Festival</b><span>Panelist, “Navigating the Micro-Drama Revolution”</span></figcaption></figure>
+    <figure class="clipping" data-rise><div class="art step"><img src="assets/photos/vertigals-800.webp" srcset="assets/photos/vertigals-400.webp 400w, assets/photos/vertigals-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" data-full="assets/photos/vertigals.webp" style="--ar: 4 / 5; --op: 30% 50%" alt="Carin Smolinski recording The VertiGals podcast" loading="lazy"></div>
+      <figcaption class="plate"><b>The VertiGals</b><span>Podcast, recorded at the LA Vertical Drama Market</span></figcaption></figure>
+    <figure class="clipping" data-rise><div class="art step"><img src="assets/photos/vreach-800.webp" srcset="assets/photos/vreach-400.webp 400w, assets/photos/vreach-800.webp 800w" sizes="(max-width: 900px) 45vw, 280px" data-full="assets/photos/vreach.webp" style="--ar: 4 / 5; --op: 50% 30%" alt="The Vertical Reach podcast episode art" loading="lazy"></div>
+      <figcaption class="plate"><b>The Vertical Reach</b><span>“The Indie Trailblazer Rewriting Vertical Drama’s Rules”</span></figcaption></figure>
+  </div>
+</section>
+
+<footer class="book" id="contact" data-act="2">
+  <figure class="ph"><img src="assets/photos/leather-800.webp" srcset="assets/photos/leather-800.webp 800w, assets/photos/leather.webp 1365w" sizes="(max-width: 700px) 100vw, 50vw" alt="Carin Smolinski in a leather jacket" loading="lazy"></figure>
+  <div class="copy">
+    <span class="eyebrow">Acting, directing &amp; producing</span>
+    <h2>Casting &amp; bookings</h2>
+    <a class="mail" href="mailto:carinsmolinski@gmail.com">carinsmolinski@gmail.com</a>
+    <p class="where">Vancouver, British Columbia</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/carinsmolinski/" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@microdramama" rel="noopener">TikTok</a>
+      <a href="https://www.imdb.com/name/nm16639668/" rel="noopener">IMDb</a>
+      <a href="https://www.instagram.com/wec.films/" rel="noopener">WEC Films</a>
+    </div>
+    <a class="btn" href="assets/carin-smolinski-resume.pdf" download>Download the résumé</a>
+  </div>
+  <p class="colophon">&copy; 2026 Carin Smolinski <span class="built-by">· Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Carin Smolinski's official site</span></p>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script src="assets/carin.js"></script>
+<script src="assets/picker.js" defer></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* ---- Hero: fit the name to the plaque, then open the lens ---- */
+  const hero = $('.hero'), plaque = $('.plaque'), h1 = $('.plaque h1'), hIris = $('.hero .iris');
+  let fw = 0;
+  const fit = () => { if (innerWidth === fw) return; fw = innerWidth;
+    const cs = getComputedStyle(plaque), inner = plaque.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let fs = 80; h1.style.fontSize = fs + 'px';
+    const w = h1.scrollWidth; fs = Math.min(84, Math.floor(fs * inner / w)); h1.style.fontSize = fs + 'px';
+    hero.classList.toggle('noside', innerWidth > 700 && (innerWidth - $(".hero .lens").offsetWidth) / 2 < 270); };
+  const start = () => {
+    fit(); addEventListener('resize', fit);
+    if (reduce) { hero.classList.add('go'); return; }
+    requestAnimationFrame(() => {
+      hero.classList.add('go');
+      const t0 = performance.now(), D = 1650, DEL = 150;
+      const step = now => { const p = clamp((now - t0 - DEL) / D), e = ease(p);
+        iris(hIris, .015 + e * 1.11, -.9 * (1 - e)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(() => hero.classList.add('sheen'), 1900);
+    });
+  };
+  const ringImg = $('.hero .ring'), ph = $('.hero .sharp');
+  Promise.race([Promise.all([document.fonts.load('40px Limelight'), ringImg.decode().catch(() => {}), ph.decode().catch(() => {})]), new Promise(r => setTimeout(r, 1600))]).then(start);
+
+  /* ---- Hero dust: a few gold motes drifting up through the lens light (paused off screen) ---- */
+  const cv = $('.motes'), cx = cv.getContext('2d');
+  let motes = [], live = true, raf = 0;
+  const size = () => { const r = devicePixelRatio > 1 ? 2 : 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const n = innerWidth < 700 ? 14 : 28; motes = Array.from({ length: n }, () => ({ x: Math.random() * cv.clientWidth, y: Math.random() * cv.clientHeight,
+      r: .6 + Math.random() * 1.8, v: .08 + Math.random() * .22, ph: Math.random() * 6.3, dr: (Math.random() - .5) * .12 })); };
+  const draw = t => { raf = 0; if (!live) return; cx.clearRect(0, 0, cv.clientWidth, cv.clientHeight);
+    for (const m of motes) { m.y -= m.v; m.x += m.dr; if (m.y < -6) { m.y = cv.clientHeight + 6; m.x = Math.random() * cv.clientWidth; }
+      const a = .25 + .35 * (.5 + .5 * Math.sin(t / 900 + m.ph));
+      cx.fillStyle = `rgba(214, 170, 92, ${a.toFixed(3)})`; cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.283); cx.fill(); }
+    raf = requestAnimationFrame(draw); };
+  if (!reduce && !matchMedia('(prefers-reduced-data: reduce)').matches) { size(); addEventListener('resize', () => { if (Math.abs(cv.clientWidth * (devicePixelRatio > 1 ? 2 : 1) - cv.width) > 2) size(); });
+    new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && !raf) raf = requestAnimationFrame(draw); }).observe(hero); }
+
+  /* ---- The turn: iris closes on Act I (her portrait), the room goes dark, it reopens on her behind the camera ---- */
+  const turn = $('.turn'), tIris = $('.turn .iris'), night = $('.turn .night'), behindPh = $('.turn .behind'), capA = $('.turn .cap .a'), capB = $('.turn .cap .b'), tLens = $('.turn .lens');
+  const paint = () => {
+    const r = turn.getBoundingClientRect(), span = r.height - innerHeight, p = reduce ? 1 : clamp(-r.top / span);
+    const close = clamp(p / .38), open = clamp((p - .5) / .36);
+    const a = p < .5 ? 1.12 * (1 - ease(close)) : 1.12 * ease(open);
+    iris(tIris, Math.max(0, a), p < .5 ? ease(close) * .9 : .9 + ease(open) * .9);
+    night.style.opacity = clamp((p - .3) / .2).toFixed(3);
+    behindPh.style.opacity = p >= .44 ? 1 : 0;
+    capA.style.opacity = (1 - clamp((p - .22) / .14)).toFixed(3);
+    capB.style.opacity = clamp((p - .52) / .16).toFixed(3);
+    capB.style.transform = `translateY(${(20 * (1 - clamp((p - .52) / .16))).toFixed(1)}px)`;
+    tLens.style.transform = `scale(${(1 + .06 * clamp((p - .86) / .14)).toFixed(4)})`;
+    if (r.top < innerHeight / 2 && r.bottom > innerHeight / 2) document.documentElement.dataset.act = p > .42 ? '2' : '1';
+  };
+  let tq = false; const tick = () => { tq = false; paint(); };
+  addEventListener('scroll', () => { if (!tq) { tq = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', paint); paint();
+
+  /* ---- Bar: glass past the hero, dark in Act II, current section underlined ---- */
+  const bar = $('#bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('past', !e.isIntersecting), { rootMargin: '-62px 0px 0px 0px' }).observe(hero);
+  const secs = $$('[data-act], .turn'), links = $$('.bar nav a');
+  const curIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    if (e.target.dataset.act) document.documentElement.dataset.act = e.target.dataset.act;
+    const id = e.target.dataset.nav || e.target.id;
+    links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + id && !a.classList.contains("bk"))); }), { rootMargin: '-50% 0px -50% 0px' });
+  secs.forEach(s => curIO.observe(s));
+
+  /* ---- Credits in balanced columns, slate as a directory ---- */
+  const kindLabel = c => c.kind === 'Vertical series' ? '' : ' · ' + c.kind;
+  const rows = CREDITS.map(c => `<li><b>${esc(c.t)}</b><span>${c.role === 'Recurring' ? 'Recurring' : 'as ' + esc(c.role)}${c.y ? ' · ' + c.y : ''}${kindLabel(c)}</span></li>`);
+  const host = $('[data-list]');
+  balanceCols(host, rows, innerWidth <= 700 ? 1 : innerWidth <= 900 ? 2 : 3);
+  if (innerWidth <= 700) { host.classList.add('clip'); const b = document.createElement('button'); b.type = 'button'; b.className = 'more-credits';
+    b.textContent = 'Show all credits'; b.onclick = () => { host.classList.remove('clip'); b.remove(); }; host.after(b); }
+  $('[data-behind]').innerHTML = BEHIND.map(b => `<li><b>${esc(b.t)}</b><span>${esc(b.jobs)}</span><small>${esc(b.kind)}${b.note ? ' · ' + esc(b.note) : ''}</small></li>`).join('');
+
+  /* ---- Reveal + dials (count up once) ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.classList.add('in'); io.unobserve(el);
+    if (el.classList.contains('dial') && !reduce) { const b = el.querySelector('b[data-n]'); if (!b) return; const n = parseFloat(b.dataset.n), suf = b.dataset.suf || '', dec = /\./.test(b.dataset.n) ? 1 : 0, t0 = performance.now();
+      const run = now => { const p = clamp((now - t0) / 1600), v = n * (1 - Math.pow(1 - p, 3)); b.textContent = v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); } }),
+    { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-rise], .dial').forEach(el => io.observe(el));
+
+  /* ---- Trailer: plays inline in the key-art frame ---- */
+  const tr = $('[data-trailer]');
+  tr.querySelector('.play').addEventListener('click', () => {
+    const img = tr.querySelector('img'), v = document.createElement('video');
+    v.src = 'assets/video/first-love-trailer.mp4'; v.poster = 'assets/photos/poster-first-love-trailer.webp'; v.controls = true; v.playsInline = true; v.style.setProperty('--ar', '608 / 1080');
+    $$('video').forEach(o => o.pause()); img.replaceWith(v); tr.classList.add('playing'); v.play().catch(() => {}); });
+
+  /* ---- Depth: skyline columns drift to flush bottoms at centre; lobby walls slide slower than the page ---- */
+  const pars = $$('[data-par]'), walls = $$('[data-wall]');
+  if (!reduce) { let q = false;
+    const move = () => { q = false;
+      if (innerWidth > 900) pars.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
+        el.style.transform = `translate3d(0, ${(c * el.dataset.par).toFixed(1)}px, 0)`; });
+      walls.forEach(w => { const r = w.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        w.style.transform = `translate3d(0, ${((r.top + r.height / 2 - innerHeight / 2) * -.12).toFixed(1)}px, 0)`; }); };
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(move); } }, { passive: true }); move(); }
+})();
+</script>
+</body>
+</html>

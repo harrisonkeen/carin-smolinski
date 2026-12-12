@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Carin Smolinski · website concept</title>
+<meta name="description" content="Website concept for Carin Smolinski, actor, director and producer. Not her official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/silver-teal-800.webp" fetchpriority="high">
+<!-- Package 2 (was 3 until 2026-12-08) · Main Title (round 2, 2026-12-08; replaces Pop Art). LEMO `spy-titles` grammar (60s cut-paper title sequence;
+     no real title's lettering, logo or shots copied): four flat inks on paper, scissor-cut edges (clip-paths cut once in JS),
+     paper gaps + small paper shadows, 30° diagonals, giant circle, type as the set, credits that stop dead on the beat.
+     Hero wow: a teal band and an orange circle slide in and stop dead, a tall window drops in with her real portrait, the name
+     lands letter by letter, then a credit strip keeps landing her roles ("as Mrs. Macmillan" …).
+     Inks: ink #161a22 · bone #ece6d6 · teal #1f8a8a · orange #f07a28 (orange full strength only on clickables + the hero circle).
+     League Gothic (display) + League Spartan (text). Photos are her real ones, full colour, inside cut windows.
+     Round 3: Starring removed (no characters sections); hero = cape; close-ups = 8 new frames from her reel (P3 only);
+     Verties card in press; own posters; bookings = one screen with the bangs headshot.
+     Round 4: hero = silver-teal (on the teal band); reel stage fixed (frame changes shape inside it); Featuring = one photo per item; close-ups = nine
+     professional portraits (shared with P1/P2, his OK) in square-cut bone mats; bookings = silver-sage; new Socials section. -->
+<style>
+  :root {
+    --ink: #161a22;
+    --ink-2: #232937;
+    --bone: #ece6d6;
+    --bone-d: #ddd4bf;
+    --teal: #1f8a8a;
+    --teal-d: #176e6e;
+    --orange: #f07a28;
+    --display: 'League Gothic', 'Arial Narrow', sans-serif;
+    --ui: 'League Spartan', system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 76px);
+    --paper: url(assets/bg/paper.webp);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bone); }
+  html.at-end { background: var(--ink); }
+  html, body { overflow-x: clip; }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.55 var(--ui); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+  .g { background-color: var(--gr); background-image: var(--paper); background-blend-mode: multiply; }
+  .g-bone { --gr: var(--bone); } .g-teal { --gr: var(--teal); color: var(--bone); } .g-ink { --gr: var(--ink); color: var(--bone); }
+  .g-orange { --gr: var(--orange); } .g-ink2 { --gr: var(--ink-2); color: var(--bone); }
+  h2 { font: 400 clamp(72px, 11vw, 176px)/.84 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 .25em; }
+  [data-cut] { clip-path: var(--cut, none); }
+  .ps { filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .3)); }
+  .slip { display: inline-block; position: relative; padding: 13px 22px 10px; background: var(--orange); color: var(--ink); font: 700 16px var(--ui); letter-spacing: .03em; text-decoration: none; transform: rotate(-2deg); cursor: pointer; border: 0; }
+  .slip:hover { background: var(--bone); }
+  .slip.dark { background: var(--ink); color: var(--bone); }
+  .slip.dark:hover { background: var(--orange); color: var(--ink); }
+
+  /* ---------- bar ---------- */
+  /* sticky menu: sits on the hero as plain type, then (past the hero) a scissor-cut bone strip drops in behind it and stays */
+  html { scroll-padding-top: 76px; }
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter);
+         transition: padding .3s; }
+  .bar-bg { position: absolute; left: -6px; right: -6px; top: -6px; bottom: 0; transform: translateY(-110%); transition: transform .34s cubic-bezier(.1, .8, .2, 1); pointer-events: none; }
+  .bar-bg > span { display: block; width: 100%; height: 100%; }
+  .bar.solid { padding-top: 6px; padding-bottom: 6px; }
+  .bar.solid .bar-bg { transform: none; }
+  .mono { position: relative; display: inline-block; padding: 4px 10px 2px 0; font: 400 30px var(--display); text-decoration: none; letter-spacing: .04em; }
+  .bar ul { position: relative; display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); list-style: none; margin: 0; padding: 0; }
+  .bar ul a { display: inline-block; font: 600 15px var(--ui); text-decoration: none; padding: 12px 0 10px; }
+  .bar ul a:hover, .bar ul a.on { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--orange); }
+  .bar ul a.cta { padding: 10px 16px 8px; background: var(--orange); transform: rotate(-2deg); }
+  .bar ul a.cta:hover, .bar ul a.cta.on { text-decoration: none; background: var(--ink); color: var(--bone); }
+
+  /* ---------- hero: the main title ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 560px; max-height: 1000px; overflow: hidden;
+          --cw: min(calc(var(--screen, 100svh) * .84), 760px); --wh: calc(var(--cw) * .84); --ww: calc(var(--wh) * 9 / 16); --cr: 7vw; }
+  .band { position: absolute; left: 40%; width: 90%; top: 50%; height: calc(var(--screen, 100svh) * .26); background: var(--teal); transform: translateY(-50%) rotate(-30deg); transform-origin: 30% 50%; }
+  .circle { position: absolute; right: var(--cr); top: 50%; width: var(--cw); aspect-ratio: 1; margin-top: calc(var(--cw) / -2); }
+  .win { position: absolute; top: 50%; right: calc(var(--cr) + (var(--cw) - var(--ww)) / 2); height: var(--wh); width: var(--ww); margin-top: calc(var(--wh) / -2 - 10px); z-index: 2; }
+  .win > div { width: 100%; height: 100%; background: var(--ink); padding: 9px; }
+  .win img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .credit { position: absolute; z-index: 3; top: calc(50% + var(--wh) / 2 - 34px); right: calc(var(--cr) + var(--cw) / 2); transform: translateX(50%) rotate(-3deg); }
+  .credit span { display: block; padding: 10px 20px 7px; background: var(--bone); color: var(--ink); font: 600 17px var(--ui); white-space: nowrap; }
+  .credit span.land { animation: land .34s steps(2) both; }
+  .hero h1 { position: absolute; left: var(--gutter); bottom: calc(var(--screen, 100svh) * .17); margin: 0; z-index: 4; font: 400 min(calc(var(--screen, 100svh) * .25), 15vw)/.86 var(--display); text-transform: uppercase; letter-spacing: .015em; }
+  .hero h1 .w { display: block; white-space: nowrap; }
+  .hero h1 .l { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); }
+  .tag { position: absolute; left: var(--gutter); bottom: calc(var(--screen, 100svh) * .075); z-index: 4; display: flex; align-items: center; gap: 26px; }
+  .tag p { margin: 0; padding: 9px 18px 6px; background: var(--ink); color: var(--bone); font: 600 16px var(--ui); transform: rotate(-1.5deg); }
+  /* the sequence: everything slides in on its own line and stops dead; the letters land on twos */
+  .js .band { animation: band .42s cubic-bezier(.1, .8, .2, 1) both; }
+  @keyframes band { from { transform: translateY(-50%) rotate(-30deg) translateX(-110%); } }
+  .js .circle { animation: rise .4s .22s cubic-bezier(.1, .8, .2, 1) both; }
+  @keyframes rise { from { transform: translateY(70vh); } }
+  .js .win { animation: drop .4s .5s cubic-bezier(.1, .8, .2, 1) both; }
+  @keyframes drop { from { transform: translateY(-120vh); } }
+  .js .hero h1 .l { animation: land .3s steps(2) both; animation-delay: calc(.32s + var(--n) * 48ms); }
+  @keyframes land { from { opacity: 0; transform: translateY(-.35em) rotate(calc(var(--r, 0deg) * 6)); } 1% { opacity: 1; } }
+  .js .tag { animation: slide .32s 1.12s cubic-bezier(.1, .8, .2, 1) both; }
+  .js .credit { animation: fadein .01s 1.3s both; }
+  @keyframes slide { from { transform: translateX(-110vw); } }
+  @keyframes fadein { from { opacity: 0; } }
+
+  /* ---------- sections ---------- */
+  .sec { position: relative; padding: clamp(80px, 10vw, 140px) var(--gutter); overflow: hidden; }
+  .inner { max-width: 1260px; margin: 0 auto; position: relative; }
+
+
+  /* reel */
+  /* round 4: the stage keeps its size; the frame changes shape inside it (tall 9:16 / wide 16:9), so the tabs never move */
+  .reel .inner { --stage: min(calc(var(--screen, 100svh) * .72), 680px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); gap: clamp(40px, 6vw, 100px); align-items: center; }
+  .reel .stage { position: relative; display: grid; place-items: center; height: calc(var(--stage) + 18px); container-type: inline-size; min-width: 0; }
+  .reel .disc { position: absolute; width: min(100cqw, calc(var(--stage) * 1.02)); aspect-ratio: 1; background: var(--orange); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .reel .frame { position: relative; background: var(--bone); padding: 9px; }
+  .screen-frame { --ratio: 608 / 1080; --r: .563; position: relative; aspect-ratio: var(--ratio); width: min(calc(100cqw - 18px), calc(var(--stage) * var(--r))); overflow: hidden; background: #000; }
+  .screen-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--orange); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s, opacity .3s; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 600 13px var(--ui); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; background: rgba(255, 255, 255, .25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--orange); }
+  .rc-time { font: 500 12px var(--ui); color: rgba(255, 255, 255, .8); white-space: nowrap; }
+  .tabs { display: grid; gap: 12px; justify-items: start; margin-top: 10px; }
+  .tab { display: flex; gap: 16px; align-items: baseline; padding: 11px 18px 8px; border: 0; background: var(--bone); color: var(--ink); cursor: pointer; text-align: left; transform: rotate(var(--t, -1deg)); }
+  .tab:nth-child(even) { --t: 1deg; margin-left: 24px; }
+  .tab b { font: 400 30px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .tab small { font: 500 14px var(--ui); }
+  .tab:hover { background: #fff8e8; }
+  .tab.on { background: var(--orange); }
+  .reel .now { margin: 30px 0 0; color: #c9c2b1; font-size: 15px; }
+
+  /* behind the camera */
+  .behind { padding-left: 0; padding-bottom: 60px; }
+  .behind .inner { max-width: none; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 4vw, 70px); align-items: center; }
+  .behind .shot { margin: 0; }
+  .behind .shot img { width: 100%; height: min(calc(var(--screen, 100svh) * .82), 780px); object-fit: cover; object-position: 62% 50%; }
+  .behind .copy { padding-right: var(--gutter); }
+  .behind h2 { font-size: clamp(64px, 8vw, 132px); }
+  .quote { margin: 0 0 30px; font: 600 clamp(24px, 2.2vw, 32px)/1.25 var(--ui); max-width: 24ch; }
+  .quote cite { display: block; margin-top: 10px; font: 500 14px var(--ui); font-style: normal; color: #5b5a55; }
+  .fest { position: relative; margin-left: calc(-1 * clamp(80px, 9vw, 160px)); width: calc(100% + clamp(80px, 9vw, 160px)); max-width: 720px; padding: 26px clamp(18px, 3vw, 36px) 20px; background: var(--orange); color: var(--ink); text-align: center; }
+  .fest .k { margin: 0; font: 600 14px var(--ui); letter-spacing: .06em; }
+  .fest h3 { margin: 2px 0 0; font: 400 clamp(52px, 5vw, 78px)/.9 var(--display); text-transform: uppercase; }
+  .fest .by { margin: 4px 0 14px; font: 500 15px var(--ui); }
+  .laurels { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 24px; }
+  @media (min-width: 701px) { .laurels { flex-wrap: nowrap; gap: 0 2px; } .fest { max-width: 760px; } }
+  .wreath { display: inline-flex; align-items: center; color: var(--ink); }
+  .wreath svg { height: 98px; width: auto; aspect-ratio: 100 / 160; overflow: visible; flex: none; }
+  .wreath svg.r { transform: scaleX(-1); }
+  .wreath .stem { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .wreath .leaf { fill: currentColor; transform-box: fill-box; transform-origin: 0% 50%; }
+  .wreath p { margin: 0 -18px; display: grid; justify-items: center; gap: 2px; max-width: 118px; text-align: center; }
+  .wreath small { font: 700 10px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; }
+  .wreath em { font: 400 22px/.95 var(--display); font-style: normal; text-transform: uppercase; }
+  .wreath strong { font: 600 10.5px/1.3 var(--ui); }
+  .js .wreath:not(.in) .stem { stroke-dashoffset: 1; }
+  .js .wreath .stem { stroke-dasharray: 1; transition: stroke-dashoffset 1s steps(8); }
+  .js .wreath:not(.in) .leaf { transform: scale(0); }
+  .js .wreath .leaf { transition: transform .2s steps(2); transition-delay: calc(.25s + var(--i) * 40ms); }
+  .jobs { list-style: none; margin: 70px auto 0; padding: 0 var(--gutter); max-width: 1260px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; }
+  .jobs li { border-top: 3px solid var(--ink); padding-top: 10px; }
+  .jobs b { display: block; font: 400 30px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .jobs span { display: block; font: 600 15px var(--ui); margin-top: 4px; }
+  .jobs small { display: block; font-size: 14px; color: #5b5a55; }
+
+  /* press */
+  /* featuring: one photo per item, each a cut window with its headline slip landing over the bottom edge */
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 2.4vw, 36px); align-items: start; margin-top: 10px; }
+  .feat figure { margin: 0; position: relative; padding-bottom: 46px; }
+  .feat figure:nth-child(even) { margin-top: 60px; }
+  .feat .pic { background: var(--ink); padding: 8px; }
+  .feat .pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--op, 50% 25%); cursor: zoom-in; }
+  .feat figcaption { position: absolute; left: 10px; right: -6px; bottom: 0; background: var(--bone); padding: 12px 16px 9px; transform: rotate(var(--t, -1.4deg)); }
+  .feat figure:nth-child(even) figcaption { --t: 1.2deg; }
+  .feat small { display: block; font: 600 12.5px var(--ui); letter-spacing: .05em; color: #5b5a55; }
+  .feat b { display: block; font: 400 clamp(26px, 2.3vw, 34px)/.95 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 3px 0 4px; }
+  .feat span { display: block; font: 500 14.5px/1.3 var(--ui); }
+
+  /* close-ups: nine portraits in square-cut bone mats; one tall lead print, the rest on a strict grid */
+  .portraits h2 { color: var(--bone); }
+  .cu { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); }
+  .cu figure { margin: 0; }
+  .cu .pic { background: var(--bone); padding: 8px; height: 100%; }
+  .cu img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--op, 50% 25%); cursor: zoom-in; }
+  .cu .lead { grid-column: span 2; grid-row: span 2; }
+  .cu .lead img { aspect-ratio: auto; }
+  .portraits .disc2 { position: absolute; width: 38%; aspect-ratio: 1; right: -8%; top: -6%; background: var(--orange); }
+
+  /* credits: the end roll */
+  .credits .head { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; margin-bottom: 40px; }
+  .credits .head p { margin: 0 0 12px; font-weight: 500; max-width: 34ch; }
+  .known { display: flex; gap: 16px; align-items: end; }
+  .known figure { margin: 0; width: 120px; }
+  .known .pic { background: var(--ink); padding: 6px; }
+  .known img { width: 100%; height: auto; }
+  .known figcaption { font: 600 12px/1.25 var(--ui); margin-top: 6px; }
+  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list li { display: grid; grid-template-columns: 1fr; padding: 9px 0; border-top: 2px solid var(--ink); }
+  .list b { font: 400 25px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .list span { font: 500 14px var(--ui); color: #4d4c47; }
+  .list em { font-style: normal; background: var(--ink); color: var(--bone); padding: 1px 6px 0; }
+  .list.clip { max-height: 760px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .more-credits { display: block; margin: 18px auto 0; }
+  .credits .cv { margin-top: 34px; }
+
+  /* socials: where to find her, each a cut card with a look at what is there */
+  .soc { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.2vw, 30px); }
+  .soc a { display: block; background: var(--bone); color: var(--ink); text-decoration: none; padding: 10px 10px 18px; transition: transform .25s; }
+  .soc a:nth-child(even) { transform: translateY(26px); }
+  .soc a:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .soc a:nth-child(even):hover { transform: translateY(20px) rotate(.6deg); }
+  /* the look is a hard square (padding box, children absolute): no aspect-ratio or %-height chain for a phone browser to stretch */
+  .soc .look { position: relative; display: block; height: 0; padding-top: 100%; overflow: hidden; background: var(--ink); }
+  .soc .look > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .soc .look img { width: 100%; height: 100%; object-fit: cover; }
+  .soc .grid6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--ink); }
+  .soc .grid6 img { min-height: 0; aspect-ratio: auto; object-position: 50% 25%; }
+  .soc .fan { display: flex; justify-content: center; align-items: center; background: var(--teal); }
+  .soc .fan img { width: 34%; height: auto; aspect-ratio: auto; border: 4px solid var(--bone); margin: 0 -7%; transform: rotate(var(--rt)); }
+  .soc .phone { display: grid; place-items: center; height: 100%; background: var(--ink); }
+  .soc .phone img { width: 46%; height: 86%; aspect-ratio: auto; border: 5px solid #000; border-radius: 14px; object-position: 50% 25%; }
+  .soc b { display: block; margin: 16px 6px 0; font: 400 38px/.9 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .soc span { display: block; margin: 4px 6px 0; font: 600 15px var(--ui); }
+  .soc small { display: block; margin: 2px 6px 0; font: 500 14px var(--ui); color: #5b5a55; }
+  .soc i { display: inline-block; margin: 14px 6px 0; padding: 8px 14px 6px; background: var(--ink); color: var(--bone); font: 700 14px var(--ui); font-style: normal; letter-spacing: .03em; }
+  .soc a:hover i { background: var(--ink-2); color: var(--orange); }
+
+  /* bookings */
+  .book { height: var(--screen, 100vh); display: flex; flex-direction: column; padding-top: clamp(24px, 6vh, 70px); padding-bottom: 0; }
+  .book .inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 5vw, 80px); align-items: center; width: 100%; flex: 1; min-height: 0; }
+  .book h2 { font-size: clamp(76px, 10vw, 160px); }
+  .book .mail { display: inline-block; padding: 14px 22px 10px; background: var(--bone); color: var(--ink); font: 400 clamp(36px, 4vw, 60px)/1 var(--display); text-transform: uppercase; letter-spacing: .03em; text-decoration: none; transform: rotate(-2deg); }
+  .book .mail:hover { background: var(--orange); }
+  .book .row { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 30px; }
+  .book .stage { position: relative; display: grid; place-items: center; height: 100%; min-height: 0; }
+  .book .disc { position: absolute; height: min(92%, 680px); aspect-ratio: 1; background: var(--orange); }
+  .book .win2 { position: relative; }
+  .book .win2 > div { background: var(--bone); padding: 9px; }
+  .book .win2 img { height: min(calc(var(--screen, 100vh) * .6), 600px); width: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+  .colophon { max-width: 1260px; width: 100%; margin: 0 auto; padding: 18px 0 calc(18px + env(safe-area-inset-bottom)); font: 400 14px var(--ui); color: #b8b2a3; }
+  .colophon a { color: var(--bone); }
+
+  /* lightbox (carin.js) */
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(22, 26, 34, .95); }
+  .lightbox img { max-width: 92vw; max-height: 88vh; width: auto; }
+  .lightbox button { position: fixed; top: 50%; background: none; border: 0; color: #fff; font: 300 54px/1 var(--ui); cursor: pointer; padding: 10px 18px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; } .lb-close { top: 14px !important; right: 10px; font-size: 40px !important; }
+
+  /* ---------- tablets + phones: the title stacks, window over name ---------- */
+  @media (max-width: 1000px) {
+    .reel .inner, .press .inner, .book .inner, .behind .inner { grid-template-columns: 1fr; }
+    .reel .stage { justify-self: stretch; }
+    .behind .shot img { height: calc(var(--screen, 100svh) * .6); }
+    .behind .copy { padding: 0 var(--gutter); }
+    .fest { margin-left: 0; width: auto; }
+    .jobs { grid-template-columns: 1fr 1fr; }
+    .cu { grid-template-columns: repeat(3, 1fr); }
+    .feat, .soc { grid-template-columns: 1fr 1fr; }
+    .soc a:nth-child(even) { transform: none; }
+    .credits .head { grid-template-columns: 1fr; }
+    .list { grid-template-columns: 1fr 1fr; }
+    .bar li.wide { display: none; }
+  }
+  @media (max-width: 900px) {
+    .hero { --cw: min(88vw, calc(var(--screen, 100svh) * .44)); --wh: calc(var(--cw) * .86); --cr: calc(50vw - var(--cw) / 2);
+            --nf: min(25vw, calc(var(--screen, 100svh) * .11)); --nt: calc(var(--screen, 100svh) * .09 + 40px + (var(--cw) + var(--wh)) / 2 + 36px); }
+    .circle { top: calc(var(--screen, 100svh) * .09 + 40px); margin-top: 0; }
+    .win { top: calc(var(--screen, 100svh) * .09 + 40px + (var(--cw) - var(--wh)) / 2); margin-top: 0; }
+    .band { left: -20%; width: 140%; top: calc(var(--screen, 100svh) * .09 + 40px + var(--cw) / 2); }
+    .credit { top: calc(var(--screen, 100svh) * .09 + 40px + (var(--cw) + var(--wh)) / 2 - 30px); }
+    /* the name hangs from the card (below the role strip), never bottom-anchored into it */
+    .hero h1 { left: 0; right: 0; text-align: center; bottom: auto; top: var(--nt); font-size: var(--nf); }
+    /* the tag follows the name (top-anchored too), so the bottom of the screen stays clear */
+    .tag { left: 0; right: 0; justify-content: center; bottom: auto; top: calc(var(--nt) + var(--nf) * 1.72 + 16px); gap: 14px; }
+    .tag p { font-size: 14px; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 17px; }
+    .bar ul li:not(.keep) { display: none; }
+    html { scroll-padding-top: 62px; }
+    .bar { padding: 10px var(--gutter); } .bar.solid { padding-top: 4px; padding-bottom: 4px; }
+    .mono { font-size: 26px; }
+    .bar ul { gap: 16px; } .bar ul a { font-size: 14px; } .bar ul a.cta { padding: 9px 12px 7px; }
+    .hero { min-height: 520px; }
+    .reel .stage { height: auto; }
+    .screen-frame { width: min(calc(100cqw - 18px), 330px); }
+    [data-shape=wide] .screen-frame { width: calc(100cqw - 18px); }
+    .reel .disc { width: 118%; }
+    .jobs, .list { grid-template-columns: 1fr; }
+    .cu { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feat { gap: 14px; } .feat figure:nth-child(even) { margin-top: 30px; } .feat span { display: none; } .feat b { font-size: 24px; }
+    .feat figure { padding-bottom: 0; }
+    .feat figcaption { position: relative; left: auto; right: auto; bottom: auto; margin: -18px -4px 0 8px; }
+    .soc { gap: 14px; } .soc b { font-size: 30px; } .soc small { display: none; }
+    .known figure { width: 30%; }
+    .book .inner { gap: 16px; align-content: center; }
+    .book h2 { font-size: clamp(56px, 16vw, 84px); }
+    .book .row { margin-top: 18px; }
+    .book .win2 img { height: calc(var(--screen, 100vh) * .28); }
+  }
+  @media (max-width: 370px) {
+    .bar ul { gap: 13px; } .bar ul a[href="#portraits"] { display: none; }
+    .tag { gap: 8px; } .tag p { font-size: 12.5px; padding: 8px 11px 6px; white-space: nowrap; } .tag .slip { font-size: 13.5px; padding: 13px 13px 11px; white-space: nowrap; }
+  }
+  @media (pointer: coarse) {
+    .mono { padding: 8px 12px 6px 0; min-width: 44px; }
+    .bar ul a { min-width: 44px; text-align: center; }
+    .bar ul a { padding: 15px 0 13px; } .bar ul a.cta { padding: 14px 13px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .band, .js .circle, .js .win, .js .hero h1 .l, .js .tag, .js .credit, .credit span.land { animation: none; }
+    .js .wreath .leaf, .js .wreath .stem { transition: none; }
+    .js .wreath:not(.in) .leaf { transform: none; } .js .wreath:not(.in) .stem { stroke-dashoffset: 0; }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<header class="hero g g-bone" id="top">
+  <nav class="bar" aria-label="Sections">
+    <span class="bar-bg ps" aria-hidden="true"><span class="g g-bone" data-cut></span></span>
+    <a class="mono" href="#top" aria-label="Carin Smolinski, top">CS</a>
+    <ul>
+      <li class="keep"><a href="#screen">Reel</a></li>
+      <li><a href="#behind">Behind the camera</a></li>
+      <li><a href="#press">Featuring</a></li>
+      <li class="keep"><a href="#portraits">Close-ups</a></li>
+      <li class="keep"><a href="#credits">Credits</a></li>
+      <li class="wide"><a href="#socials">Find her</a></li>
+      <li class="keep"><a class="cta" href="#bookings">Bookings</a></li>
+    </ul>
+  </nav>
+  <div class="band" data-cut aria-hidden="true"></div>
+  <div class="circle ps" aria-hidden="true"><div data-cut="circle" style="width:100%;height:100%;background:var(--orange)"></div></div>
+  <div class="win ps"><div data-cut><img src="assets/photos/silver-teal-800.webp" srcset="assets/photos/silver-teal-800.webp 800w, assets/photos/silver-teal.webp 1440w" sizes="(max-width:900px) 60vw, 380px" alt="Carin Smolinski, portrait on teal" fetchpriority="high"></div></div>
+  <p class="credit ps" aria-live="off"><span data-cut data-credit>starring Carin Smolinski</span></p>
+  <h1 aria-label="Carin Smolinski"><span class="w" data-letters>Carin</span><span class="w" data-letters>Smolinski</span></h1>
+  <div class="tag"><p data-cut>Actor, director, producer</p><a class="slip ps" href="#screen">Watch the reel</a></div>
+</header>
+
+<main>
+<section class="sec g g-ink reel" id="screen">
+  <div class="inner" data-screen>
+    <div class="stage">
+      <div class="disc" data-cut="circle" aria-hidden="true"></div>
+      <div class="frame ps"><div class="screen-frame">
+        <video src="assets/video/vertical-reel.mp4" poster="assets/photos/poster-vertical-reel.webp" preload="none" playsinline></video>
+        <button class="screen-go" aria-label="Play the demo reel"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+      </div></div>
+    </div>
+    <div>
+      <h2>Now playing</h2>
+      <div class="tabs">
+        <button class="tab on ps" aria-pressed="true" data-src="assets/video/vertical-reel.mp4" data-poster="assets/photos/poster-vertical-reel.webp" data-ratio="608 / 1080" data-title="Demo reel"><b>Demo reel</b><small>2:50</small></button>
+        <button class="tab ps" aria-pressed="false" data-src="assets/video/desires-die-hard.mp4" data-poster="assets/photos/poster-desires-die-hard.webp" data-ratio="608 / 1080" data-title="Desires Die Hard"><b>Desires Die Hard</b><small>as Mrs. Macmillan, 0:49</small></button>
+        <button class="tab ps" aria-pressed="false" data-src="assets/video/ceos-forgotten-bride.mp4" data-poster="assets/photos/poster-ceos-forgotten-bride.webp" data-ratio="608 / 1080" data-title="The CEO's Forgotten Bride"><b>The CEO’s Forgotten Bride</b><small>as Cathy Diesel, 0:42</small></button>
+        <button class="tab ps" aria-pressed="false" data-src="assets/video/ill-be-missing-you.mp4" data-poster="assets/photos/poster-ill-be-missing-you.webp" data-ratio="16 / 9" data-title="I'll Be Missing You"><b>I’ll Be Missing You</b><small>0:20</small></button>
+        <button class="tab ps" aria-pressed="false" data-src="assets/video/dead-fish.mp4" data-poster="assets/photos/poster-dead-fish.webp" data-ratio="16 / 9" data-title="Dead Fish"><b>Dead Fish</b><small>0:28</small></button>
+      </div>
+      <p class="now" aria-live="polite">On screen: <span data-now>Demo reel</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec g g-bone behind" id="behind">
+  <div class="inner">
+    <figure class="shot ps"><img data-cut="diag" src="assets/photos/sunset-800.webp" srcset="assets/photos/sunset-800.webp 800w, assets/photos/sunset.webp 1290w" sizes="(max-width:1000px) 100vw, 52vw" alt="The camera at sunset on the set of Tides of Desire, which Carin wrote and directed" loading="lazy"></figure>
+    <div class="copy">
+      <h2>Behind the camera</h2>
+      <blockquote class="quote">“Women over 50, we aren’t dead yet.”<cite>Carin Smolinski</cite></blockquote>
+      <div class="fest ps" data-cut>
+        <p class="k">Short film, 2024</p>
+        <h3>Butterfly Wings</h3>
+        <p class="by">Written, directed and produced by Carin, who also plays Miss Lulu</p>
+        <div class="laurels">
+          <div class="wreath" data-in><p><small>Winner</small><em>Best Actress</em><strong>Vancouver Indie Short Fest</strong></p></div>
+          <div class="wreath" data-in><p><small>Winner</small><em>Best First-Time Director</em><strong>Indie Short Fest</strong></p></div>
+          <div class="wreath nom" data-in><p><small>Nominee</small><em>Best Actress</em><strong>Cannes Indie Int’l Film Fest</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="jobs" data-behind></ul>
+</section>
+
+<section class="sec g g-orange press" id="press">
+  <div class="inner">
+    <h2>Featuring</h2>
+    <div class="feat" data-gallery>
+      <figure class="ps"><div class="pic" data-cut><img src="assets/photos/cover-800.webp" srcset="assets/photos/cover-400.webp 400w, assets/photos/cover-800.webp 800w, assets/photos/cover.webp 1440w" sizes="(max-width:1000px) 45vw, 22vw" data-full="assets/photos/cover.webp" alt="Eyes on Hollywood cover, March 2026, with Carin Smolinski" loading="lazy" style="--op:50% 0%"></div>
+        <figcaption data-cut><small>Cover story, March 2026</small><b>Eyes on Hollywood</b><span>“The Rise of Vertical Micro-Drama”</span></figcaption></figure>
+      <figure class="ps"><div class="pic" data-cut><img src="assets/photos/carpet-800.webp" srcset="assets/photos/carpet-400.webp 400w, assets/photos/carpet-800.webp 800w, assets/photos/carpet.webp 1440w" sizes="(max-width:1000px) 45vw, 22vw" data-full="assets/photos/carpet.webp" alt="Carin on the Whistler Film Festival red carpet" loading="lazy" style="--op:50% 20%"></div>
+        <figcaption data-cut><small>Speaker, December 2026</small><b>Whistler Film Festival</b><span>“Navigating the Micro-Drama Revolution”</span></figcaption></figure>
+      <figure class="ps"><div class="pic" data-cut><img src="assets/photos/panel-800.webp" srcset="assets/photos/panel-400.webp 400w, assets/photos/panel-800.webp 800w, assets/photos/panel.webp 1152w" sizes="(max-width:1000px) 45vw, 22vw" data-full="assets/photos/panel.webp" alt="Carin speaking on a panel" loading="lazy" style="--op:40% 40%"></div>
+        <figcaption data-cut><small>Panels</small><b>Vertfest, LA, Verticon</b><span>“The Future of Verticals” at Vertfest</span></figcaption></figure>
+      <figure class="ps"><div class="pic" data-cut><img src="assets/photos/verties.webp" srcset="assets/photos/verties-400.webp 400w, assets/photos/verties.webp 525w" sizes="(max-width:1000px) 45vw, 22vw" data-full="assets/photos/verties.webp" alt="2026 Verties nominee card: Carin Smolinski, Lady Regent" loading="lazy" style="--op:50% 0%"></div>
+        <figcaption data-cut><small>Nominee, 2026</small><b>The Verties</b><span>Lady Regent</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec g g-teal portraits" id="portraits">
+  <div class="disc2" data-cut="circle" aria-hidden="true"></div>
+  <div class="inner">
+    <h2>Close-ups</h2>
+    <div class="cu" data-gallery>
+      <figure class="ps lead" style="--op:50% 20%"><div class="pic" data-cut><img src="assets/photos/cape-800.webp" srcset="assets/photos/cape-400.webp 400w, assets/photos/cape-800.webp 800w, assets/photos/cape.webp 1414w" sizes="(max-width:700px) 92vw, 46vw" data-full="assets/photos/cape.webp" alt="Carin Smolinski in a white cape and pearls" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 25%"><div class="pic" data-cut><img src="assets/photos/silver-blush-800.webp" srcset="assets/photos/silver-blush-400.webp 400w, assets/photos/silver-blush-800.webp 800w, assets/photos/silver-blush.webp 1440w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/silver-blush.webp" alt="Carin Smolinski, headshot in a mauve top" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 30%"><div class="pic" data-cut><img src="assets/photos/glow-800.webp" srcset="assets/photos/glow-400.webp 400w, assets/photos/glow-800.webp 800w, assets/photos/glow.webp 1440w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/glow.webp" alt="Carin Smolinski, close-up headshot" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 22%"><div class="pic" data-cut><img src="assets/photos/lettie-800.webp" srcset="assets/photos/lettie-400.webp 400w, assets/photos/lettie-800.webp 800w, assets/photos/lettie.webp 912w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/lettie.webp" alt="Carin Smolinski, headshot in black" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 22%"><div class="pic" data-cut><img src="assets/photos/silver-white-800.webp" srcset="assets/photos/silver-white-400.webp 400w, assets/photos/silver-white-800.webp 800w, assets/photos/silver-white.webp 1440w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/silver-white.webp" alt="Carin Smolinski, headshot in white" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 25%"><div class="pic" data-cut><img src="assets/photos/denim-800.webp" srcset="assets/photos/denim-400.webp 400w, assets/photos/denim-800.webp 800w, assets/photos/denim.webp 1440w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/denim.webp" alt="Carin Smolinski in a denim jacket" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 25%"><div class="pic" data-cut><img src="assets/photos/silver-fur-800.webp" srcset="assets/photos/silver-fur-400.webp 400w, assets/photos/silver-fur-800.webp 800w, assets/photos/silver-fur.webp 1440w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/silver-fur.webp" alt="Carin Smolinski in white fur" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 22%"><div class="pic" data-cut><img src="assets/photos/crown-800.webp" srcset="assets/photos/crown-400.webp 400w, assets/photos/crown-800.webp 800w, assets/photos/crown.webp 960w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/crown.webp" alt="Carin in a crown and a black and gold gown on a period set" loading="lazy"></div></figure>
+      <figure class="ps" style="--op:50% 22%"><div class="pic" data-cut><img src="assets/photos/blue.webp" srcset="assets/photos/blue-400.webp 400w, assets/photos/blue.webp 640w" sizes="(max-width:700px) 45vw, 22vw" data-full="assets/photos/blue.webp" alt="Carin Smolinski in a blue dress" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec g g-bone credits" id="credits">
+  <div class="inner">
+    <div class="head">
+      <div><h2>The cast list</h2><p>Thirty-three vertical series since 2024, plus shorts and a TV movie. Three to start with:</p></div>
+      <div class="known">
+        <figure class="ps"><div class="pic" data-cut><img src="assets/posters/beneath-crimson-sails-400.webp" alt="Beneath Crimson Sails poster" loading="lazy"></div><figcaption>Beneath Crimson Sails</figcaption></figure>
+        <figure class="ps"><div class="pic" data-cut><img src="assets/posters/the-christmas-baby-my-boss-must-never-kn-400.webp" alt="The Christmas Baby My Boss Must Never Know poster" loading="lazy"></div><figcaption>The Christmas Baby My Boss Must Never Know</figcaption></figure>
+        <figure class="ps"><div class="pic" data-cut><img src="assets/posters/mafia-s-love-left-me-no-way-out-400.webp" alt="Mafia’s Love Left Me No Way Out poster" loading="lazy"></div><figcaption>Mafia’s Love Left Me No Way Out</figcaption></figure>
+      </div>
+    </div>
+    <div class="list" data-list></div>
+    <p class="cv"><a class="slip dark ps" href="assets/carin-smolinski-resume.pdf" download>Download the résumé</a></p>
+  </div>
+</section>
+<section class="sec g g-orange socials" id="socials">
+  <div class="inner">
+    <h2>Find her</h2>
+    <div class="soc">
+      <a class="ps" data-cut href="https://www.instagram.com/carinsmolinski/" rel="noopener"><span class="look"><span class="grid6"><img src="assets/photos/cape-400.webp" alt="" loading="lazy"><img src="assets/photos/glow-400.webp" alt="" loading="lazy"><img src="assets/photos/crown-400.webp" alt="" loading="lazy"><img src="assets/photos/denim-400.webp" alt="" loading="lazy"><img src="assets/photos/panel-400.webp" alt="" loading="lazy"><img src="assets/photos/silver-teal-400.webp" alt="" loading="lazy"></span></span>
+        <b>Instagram</b><span>@carinsmolinski</span><small>On set, on stage, on the carpet</small><i>Follow</i></a>
+      <a class="ps" data-cut href="https://www.imdb.com/name/nm16639668/" rel="noopener"><span class="look"><span class="fan"><img src="assets/posters/beneath-crimson-sails-400.webp" alt="" loading="lazy" style="--rt:-8deg"><img src="assets/posters/mafia-s-love-left-me-no-way-out-400.webp" alt="" loading="lazy" style="--rt:0deg;z-index:1"><img src="assets/posters/the-christmas-baby-my-boss-must-never-kn-400.webp" alt="" loading="lazy" style="--rt:8deg"></span></span>
+        <b>IMDb</b><span>Carin Smolinski</span><small>Credits, scenes and posters</small><i>View</i></a>
+      <a class="ps" data-cut href="https://www.instagram.com/wec.films/" rel="noopener"><span class="look"><img src="assets/photos/sunset-800.webp" alt="" loading="lazy" style="object-position:40% 50%"></span>
+        <b>WEC Films</b><span>@wec.films</span><small>Her production company</small><i>Follow</i></a>
+      <a class="ps" data-cut href="https://www.tiktok.com/@microdramama" rel="noopener"><span class="look"><span class="phone"><img src="assets/photos/r-pearl.webp" alt="" loading="lazy"></span></span>
+        <b>TikTok</b><span>@microdramama</span><small>Micro-drama, minute by minute</small><i>Watch</i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="sec g g-ink book" id="bookings">
+  <div class="inner">
+    <div>
+      <h2>Casting &amp; bookings</h2>
+      <a class="mail ps" href="mailto:carinsmo@mac.com">carinsmo@mac.com</a>
+      <div class="row">
+        <a class="slip ps" href="https://www.instagram.com/carinsmolinski/" rel="noopener">Instagram</a>
+        <a class="slip ps" href="https://www.imdb.com/name/nm16639668/" rel="noopener">IMDb</a>
+        <a class="slip ps" href="https://www.instagram.com/wec.films/" rel="noopener">WEC Films</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="disc" data-cut="circle" aria-hidden="true"></div>
+      <div class="win2 ps"><div data-cut><img src="assets/photos/silver-sage-800.webp" srcset="assets/photos/silver-sage-800.webp 800w, assets/photos/silver-sage.webp 1440w" sizes="(max-width:700px) 50vw, 480px" alt="Carin Smolinski, headshot" loading="lazy"></div></div>
+    </div>
+  </div>
+  <p class="colophon">&copy; 2026 Carin Smolinski <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Carin Smolinski's official site</span></p>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script src="assets/carin.js" defer></script>
+<script src="assets/picker.js" defer></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- Letters land one by one, each re-cut a little off true (±0.8°, ±1.5px) ---- */
+  let n = 0;
+  document.querySelectorAll('[data-letters]').forEach(w => {
+    w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = [...w.textContent].map(ch => `<span class="l" style="--n:${n++};--r:${((Math.random() - .5) * 1.6).toFixed(2)}deg;--y:${((Math.random() - .5) * 3).toFixed(1)}px">${ch}</span>`).join('');
+  });
+
+  /* ---- Scissor-cut edges: every [data-cut] gets its polygon once (per size), inset by a little cut noise ---- */
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const cut = (el, i) => {
+    const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+    const r = rng(1009 + i * 7919), amp = Math.min(2.4, 1.1 + Math.max(w, h) / 700), pts = [], shape = el.dataset.cut;
+    const off = k => -(amp * .55 + Math.sin(k * .55 + i) * amp * .35 + r() * amp * .45 + (r() < .02 ? 1.6 : 0));
+    if (shape === 'circle') {
+      const R = Math.min(w, h) / 2, cx = w / 2, cy = h / 2, m = Math.max(24, Math.round(2 * Math.PI * R / 10));
+      for (let k = 0; k < m; k++) { const a = k / m * 2 * Math.PI, rr = R + off(k); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+    } else {
+      const c = shape === 'diag' ? [[0, 0], [w, 0], [w - Math.min(h * .3, w * .3), h], [0, h]] : [[0, 0], [w, 0], [w, h], [0, h]];
+      let k = 0;
+      c.forEach((p, s) => { const q = c[(s + 1) % 4], L = Math.hypot(q[0] - p[0], q[1] - p[1]), m = Math.max(2, Math.round(L / 10));
+        const nx = (q[1] - p[1]) / L, ny = -(q[0] - p[0]) / L;   /* outward normal (clockwise corners) */
+        for (let t = 0; t < m; t++) { const d = off(k++), x = p[0] + (q[0] - p[0]) * t / m, y = p[1] + (q[1] - p[1]) * t / m; pts.push([x + nx * d, y + ny * d]); } });
+    }
+    el.style.setProperty('--cut', `polygon(${pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`);
+  };
+  /* recut whenever a piece changes size (lazy images arriving, fonts, resizes); a piece keeps its own seed so its edge never crawls */
+  const pieces = [...document.querySelectorAll('[data-cut]')], sizes = new Map();
+  const ro = new ResizeObserver(es => es.forEach(e => { const el = e.target, k = el.offsetWidth + 'x' + el.offsetHeight;
+    if (sizes.get(el) === k) return; sizes.set(el, k); cut(el, pieces.indexOf(el)); }));
+  pieces.forEach((el, i) => { cut(el, i); ro.observe(el); });
+
+  /* ---- Sticky menu: the bone strip drops in once the hero has gone; the link for the section you're in is marked ---- */
+  const bar = document.querySelector('.bar'), hero = document.querySelector('.hero'), links = [...bar.querySelectorAll('ul a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let tick = 0;
+  const navTick = () => { tick = 0; bar.classList.toggle('solid', scrollY > hero.offsetHeight - 70);
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  addEventListener('scroll', () => tick || (tick = requestAnimationFrame(navTick)), { passive: true }); navTick();
+
+  /* ---- The credit strip keeps landing her roles on the beat ---- */
+  const ROLES = ['as Mrs. Macmillan', 'as the Lycan Queen', 'as Cathy Diesel', 'as Mrs. Roper', 'as Vanessa Foster', 'as Katherine Vale', 'starring Carin Smolinski'];
+  const strip = document.querySelector('[data-credit]');
+  if (strip && !reduce) { let i = 0;
+    setTimeout(() => setInterval(() => { if (document.hidden) return;
+      strip.textContent = ROLES[i++ % ROLES.length]; strip.classList.remove('land'); void strip.offsetWidth; strip.classList.add('land'); }, 1900), 1600); }
+
+  addEventListener('DOMContentLoaded', () => {
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    document.querySelector('[data-behind]').innerHTML = BEHIND.map(b => `<li><b>${esc(b.t)}</b><span>${esc(b.jobs)}</span><small>${esc(b.kind)}${b.note ? ', ' + esc(b.note) : ''}</small></li>`).join('');
+    const kind = c => c.kind === 'Vertical series' ? '' : ', ' + c.kind;
+    const rows = CREDITS.map(c => `<li><b>${esc(c.t)}</b><span>${c.bill ? `<em>${esc(c.bill)}</em>` : (c.role === 'Recurring' ? 'Recurring' : 'as ' + esc(c.role))}${c.y ? ', ' + c.y : ''}${kind(c)}</span></li>`);
+    const host = document.querySelector('[data-list]');
+    balanceCols(host, rows, innerWidth <= 700 ? 1 : innerWidth <= 1000 ? 2 : 3);
+    if (innerWidth <= 700) { host.classList.add('clip'); const b = document.createElement('button'); b.type = 'button'; b.className = 'more-credits slip dark';
+      b.textContent = `Show all ${CREDITS.length} credits`; b.onclick = () => { host.classList.remove('clip'); b.remove(); }; host.after(b); }
+  });
+})();
+</script>
+</body>
+</html>

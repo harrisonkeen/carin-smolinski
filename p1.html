@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Carin Smolinski · website concept</title>
+<meta name="description" content="Website concept for Carin Smolinski, actor, director and producer. Not her official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/ruffle-fade-800.webp" imagesrcset="assets/photos/ruffle-fade-800.webp 800w, assets/photos/ruffle-fade.webp 1139w" imagesizes="(max-width:700px) 70vw, 40vw" fetchpriority="high">
+<!-- Package 1 (was 2 until 2026-12-08) · The Feature (round 2, 2026-12-08). The site is one magazine issue about her.
+     Hero wow: a cover. The camera pulls back from her eyes to the full portrait while the CARIN masthead closes up;
+     the cover lines are the menu, each with its page number. Then the issue: the reel (black video pages), the cover
+     story (behind the camera + press in one feature, his favourite part of round 1), the fashion pages (one big portrait
+     held still while seven more scroll past), the watch list, the index (every credit) and the back cover (casting &
+     bookings, exactly one screen). Folios on desktop; NO centre fold (round 3: he didn't want lines through the page).
+     Bodoni at sturdier optical sizes (round 3: hairlines read too thin). Lipstick red on clickables.
+     Round 3: photo essay removed (no characters sections); P2 owns its photos/posters (none shared with P1/P3).
+     Round 4: DM Serif Display replaces Bodoni (thick/thin masthead read badly); hero = a fanned stack of her covers on claret
+     (covers deal out, the front one lands with a strobe pop + gloss sweep), IG/IMDb buttons replace the cover lines;
+     behind the camera = quote + short deck + slate cards (directing photo, shared with P1 on his request); backgrounds vary. -->
+<style>
+  :root {
+    --paper: #fbfaf8;
+    --stone: #ece8e2;
+    --ink: #141414;
+    --soft: #6b6660;
+    --red: #b8141f;
+    --grey-a: #878787;
+    --grey-b: #9b9b9b;
+    --display: 'DM Serif Display', 'Didot', serif;
+    --claret: #3b0a14;
+    --text: 'Newsreader', Georgia, serif;
+    --ui: 'Instrument Sans', system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 76px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--paper); }
+  html.at-end { background: #0e0e0e; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.62 var(--text); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, b, em, .pull, .mail { font-synthesis: none; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .kick { font: 600 13px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+  h2 { font: 400 clamp(46px, 6.4vw, 96px)/1 var(--display); letter-spacing: -.005em; margin: 0 0 .4em; }
+  .link { display: inline-block; font: 600 15px var(--ui); color: var(--red); text-decoration: none; border-bottom: 2px solid; padding: 14px 0 6px; }
+  .link:hover { color: var(--ink); }
+
+  /* ---------- spreads + folios (desktop) ---------- */
+  .spread { position: relative; padding: clamp(70px, 9vw, 130px) var(--gutter) clamp(80px, 9vw, 120px); }
+  .folio { position: absolute; bottom: 26px; font: 500 12px var(--ui); letter-spacing: .06em; color: var(--soft); }
+  .folio.l { left: var(--gutter); } .folio.r { right: var(--gutter); }
+  .folio b { color: var(--ink); font-weight: 600; margin: 0 8px; }
+
+  /* ---------- cover: a fanned stack of her covers on claret ---------- */
+  .cover { position: relative; height: var(--screen, 100svh); min-height: 600px; max-height: 1000px; overflow: hidden; color: #fbf3ee;
+           background: radial-gradient(55% 75% at 70% 48%, #8a2234 0%, #5a1020 38%, var(--claret) 68%, #1c0409 100%); }
+  .cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(30% 40% at 72% 20%, rgba(255, 214, 200, .22), transparent 70%); pointer-events: none; }
+  /* ---------- sticky menu: the issue line on the cover, then a paper running header once the cover has gone ---------- */
+  html { scroll-padding-top: 70px; }
+  .topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; gap: 24px; padding: 14px var(--gutter);
+            color: #fbf3ee; transition: background .35s, color .35s, box-shadow .35s, padding .35s; }
+  .topnav.solid { padding-top: 8px; padding-bottom: 8px; color: var(--ink); background: rgba(251, 250, 248, .9);
+                  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 10px 30px rgba(59, 10, 20, .06); }
+  .topnav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .topnav.solid::after { transform: none; }
+  .tn-name { position: relative; display: grid; text-decoration: none; white-space: nowrap; }
+  .tn-name > span { grid-area: 1 / 1; transition: opacity .3s, transform .35s; }
+  .tn-issue { align-self: center; font: 600 12px/1.5 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: rgba(251, 243, 238, .8); }
+  .tn-who { font: italic 400 24px/1 var(--display); opacity: 0; transform: translateY(8px); }
+  .topnav.solid .tn-issue { opacity: 0; transform: translateY(-8px); }
+  .topnav.solid .tn-who { opacity: 1; transform: none; }
+  .tn-links { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); margin: 0 0 0 auto; padding: 0; list-style: none; }
+  .tn-links a { display: inline-block; padding: 12px 0 10px; font: 600 12.5px var(--ui); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+                border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  .tn-links a:hover, .tn-links a.on { border-color: currentColor; }
+  .topnav.solid .tn-links a.on { color: var(--red); }
+  .tn-links a.tn-cta { padding: 10px 16px 8px; border: 0; border-radius: 3px; background: #e0283a; color: #fff; }
+  .tn-links a.tn-cta:hover, .tn-links a.tn-cta.on { background: var(--ink); color: #fff; }
+  .who { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-46%); z-index: 3; max-width: 46%; }
+  .who .kick { color: #ff9aa2; }
+  .cover h1 { margin: 0; font: 400 clamp(70px, 8.4vw, 150px)/.94 var(--display); letter-spacing: -.012em; }
+  .cover h1 span { display: block; }
+  .cover h1 span + span { font-style: italic; }
+  .who .role { margin: 22px 0 30px; font: 500 17px var(--ui); letter-spacing: .02em; color: rgba(251, 243, 238, .86); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; font: 600 15px var(--ui); letter-spacing: .04em; text-decoration: none; border-radius: 3px; transition: background .2s, color .2s, transform .2s; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.solid { background: #e0283a; color: #fff; }
+  .btn.solid:hover { background: #fff; color: var(--claret); }
+  .btn.line { border: 1.5px solid rgba(251, 243, 238, .7); color: #fbf3ee; }
+  .btn.line:hover { background: #fbf3ee; color: var(--claret); }
+  .stack { --sh: min(calc(var(--screen, 100svh) * .72), 700px); --cw: calc(var(--sh) * .75); position: absolute; right: 7vw; top: 50%; height: var(--sh); width: var(--cw); margin-top: calc(var(--sh) / -2 + 18px); perspective: 1400px; z-index: 2; }
+  .stack .tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .mc { position: absolute; inset: 0; margin: 0; overflow: hidden; background: #888; box-shadow: 0 40px 90px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06);
+        transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--rot, 0deg)); transform-origin: 50% 100%; }
+  .mc img { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 30%); }
+  .mc .mh { position: absolute; top: 3%; left: 0; right: 0; margin: 0; text-align: center; font: 400 calc(var(--cw, 540px) * .17)/1 var(--display); letter-spacing: .01em; color: #fff; text-shadow: 0 2px 20px rgba(0, 0, 0, .18); }
+  .mc .mh small { display: block; font: 600 calc(var(--cw, 540px) * .022) var(--ui); letter-spacing: .5em; margin-bottom: .2em; text-indent: .5em; }
+  .mc .cl { position: absolute; left: 5%; width: 34%; top: 46%; margin: 0; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+  .mc .cl small { display: block; font: 700 calc(var(--cw, 540px) * .022) var(--ui); letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+  .mc .cl b { display: block; font: italic 400 calc(var(--cw, 540px) * .05)/1.08 var(--display); margin-top: .25em; }
+  .mc.b1 { --x: -22%; --y: 2%; --rot: -10deg; } .mc.b2 { --x: -13%; --y: 1%; --rot: -5deg; } .mc.b3 { --x: 15%; --y: 2%; --rot: 7deg; }
+  .mc.b1 img, .mc.b2 img, .mc.b3 img { filter: brightness(.86); }
+  /* front cover: the portrait (fade baked into alpha) sits low on its own grey, so the masthead clears her head */
+  .mc.front { --rot: -1deg; background: linear-gradient(90deg, #878787, #9b9b9b); }
+  .mc.front img { position: absolute; left: 8%; bottom: 0; width: 84%; height: 84%; object-fit: cover; object-position: 50% 0; }
+  .mc.front::after { content: ''; position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .28) 50%, transparent 60%); transform: translateX(-70%); pointer-events: none; }
+  .mc .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  /* load: covers deal out of one pile, then the front one lands with a strobe pop and a gloss sweep */
+  .js .mc.b1, .js .mc.b2, .js .mc.b3 { animation: deal .9s cubic-bezier(.2, .75, .2, 1) both; }
+  .js .mc.b1 { animation-delay: .2s; } .js .mc.b2 { animation-delay: .32s; } .js .mc.b3 { animation-delay: .44s; }
+  @keyframes deal { from { transform: translate(0, 40%) rotate(0deg); opacity: 0; } 25% { opacity: 1; } }
+  .js .mc.front { animation: landc .8s .62s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes landc { from { transform: translateY(-10%) scale(1.12) rotate(-4deg); opacity: 0; } 30% { opacity: 1; } }
+  .js .mc .flash { animation: strobe .9s 1.08s ease-out both; }
+  @keyframes strobe { 0% { opacity: 0; } 8% { opacity: .85; } 100% { opacity: 0; } }
+  .js .mc.front::after { animation: gloss 6s 1.6s ease-in-out infinite; }
+  @keyframes gloss { 0% { transform: translateX(-70%); } 22%, 100% { transform: translateX(70%); } }
+  .js .who > * { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.15s + var(--n, 0) * .12s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  /* ---------- the reel: black video pages ---------- */
+  .reel { background: #0e0e0e; color: #f4f1ec; }
+  .reel .folio { color: #8d8882; } .reel .folio b { color: #f4f1ec; }
+  .reel .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 140px); align-items: center; max-width: 1240px; margin: 0 auto; }
+  .reel .wrap { --stage: min(calc(var(--screen, 100svh) * .74), 700px); }
+  .reel .player { justify-self: stretch; height: var(--stage); display: flex; align-items: center; justify-content: center; min-width: 0; }
+  .reel h2 { color: #fff; }
+  .reel .dek { color: #b9b3ab; max-width: 30ch; margin: 0 0 28px; }
+  .screen-frame { --ratio: 608 / 1080; --r: .563; position: relative; aspect-ratio: var(--ratio); width: min(100%, calc(var(--stage) * var(--r)));
+                  overflow: hidden; background: #000; box-shadow: 0 40px 90px rgba(0, 0, 0, .6); }
+  .screen-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--red); color: #fff; cursor: pointer;
+               display: grid; place-items: center; transition: transform .2s, opacity .3s; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 600 12px var(--ui); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 3px; background: rgba(255, 255, 255, .25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: #fff; }
+  .rc-time { font: 500 12px var(--ui); color: rgba(255, 255, 255, .78); white-space: nowrap; }
+  .tab { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 14px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .16);
+         background: none; color: #f4f1ec; cursor: pointer; font: inherit; }
+  .tab i { font: 600 13px var(--ui); color: #8d8882; font-style: normal; }
+  .tab b { font: 600 18px/1.3 var(--ui); letter-spacing: .005em; }
+  .tab small { font: 500 13px var(--ui); color: #8d8882; }
+  .tab:hover b { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .tab.on i, .tab.on small { color: #ff6b74; }
+  .tab.on b { color: #fff; }
+
+  /* ---------- the cover story: behind the camera ---------- */
+  .story { padding-left: 0; padding-right: 0; padding-top: 0; }
+  .bc { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: min(calc(var(--screen, 100svh) * .92), 900px); }
+  .bc-copy { padding: clamp(60px, 7vw, 110px) clamp(36px, 5vw, 80px) clamp(40px, 5vw, 70px) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+  .bc h2 { font-size: clamp(50px, 5.4vw, 88px); line-height: 1; font-style: italic; }
+  .bc .deck { font: 400 clamp(19px, 1.5vw, 22px)/1.55 var(--text); max-width: 34ch; margin: 0 0 34px; }
+  .bc-shot { position: relative; margin: 0; min-height: 520px; }
+  .bc-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 55%; cursor: zoom-in; }
+  .bc-shot figcaption { position: absolute; right: var(--gutter); bottom: 22px; font: italic 400 16px var(--text); color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+  .bc .fest { margin: 0 calc(-1 * clamp(80px, 9vw, 160px)) 0 0; }
+  .slate { max-width: 1240px; margin: 0 auto; padding: clamp(70px, 8vw, 110px) var(--gutter) clamp(60px, 7vw, 90px); }
+  .slate h3 { margin: 0 0 28px; font: 400 clamp(38px, 4vw, 60px)/1 var(--display); }
+  .slate ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .slate li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center; padding: 14px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 14px 34px rgba(59, 10, 20, .07); }
+  .slate .art { width: 92px; aspect-ratio: 2 / 3; overflow: hidden; background: var(--claret); display: grid; place-items: center; }
+  .slate .art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .slate .art i { font: italic 400 46px/1 var(--display); color: #ffb3ba; }
+  .slate b { display: block; font: 400 23px/1.12 var(--display); }
+  .slate .kind { display: block; font: 500 13px var(--ui); color: var(--soft); margin: 3px 0 8px; }
+  .slate .jobs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .slate .jobs span { font: 600 11px/1 var(--ui); letter-spacing: .1em; text-transform: uppercase; padding: 6px 8px 5px; background: #f6e3e5; color: #9c1424; }
+  .slate .note { display: block; font: italic 400 14px/1.35 var(--text); color: var(--soft); margin-top: 7px; }
+  .fest { position: relative; z-index: 2; background: var(--paper); padding: 28px clamp(20px, 3vw, 38px) 22px; text-align: center;
+          box-shadow: 0 30px 80px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .06); }
+  .fest .kick { margin-bottom: 4px; }
+  .fest h3 { margin: 0; font: italic 600 clamp(38px, 3.6vw, 54px)/1 var(--display); }
+  .fest .by { margin: 6px 0 16px; font: 400 16px var(--text); color: var(--soft); }
+  .laurels { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 24px; }
+  @media (min-width: 701px) { .laurels { flex-wrap: nowrap; gap: 0 2px; } .fest { max-width: 760px; } }
+  .wreath { display: inline-flex; align-items: center; color: #9b7b45; }
+  .wreath svg { height: 98px; width: auto; aspect-ratio: 100 / 160; overflow: visible; flex: none; }
+  .wreath svg.r { transform: scaleX(-1); }
+  .wreath .stem { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .wreath .leaf { fill: currentColor; transform-box: fill-box; transform-origin: 0% 50%; }
+  .wreath p { margin: 0 -18px; display: grid; justify-items: center; gap: 3px; max-width: 118px; text-align: center; }
+  .wreath small { font: 600 10.5px/1.3 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .wreath em { font: italic 600 16px/1.05 var(--display); color: var(--ink); }
+  .wreath strong { font: 600 10.5px/1.35 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: #7c6035; }
+  .js .wreath:not(.in) .stem { stroke-dashoffset: 1; }
+  .js .wreath .stem { stroke-dasharray: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.45, .1, .3, 1); }
+  .js .wreath:not(.in) .leaf { transform: scale(0); opacity: 0; }
+  .js .wreath .leaf { transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), opacity .3s; transition-delay: calc(.3s + var(--i) * 45ms); }
+
+  .press { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; max-width: 1240px; margin: 0 auto; padding: 30px var(--gutter) 0; }
+  .press .pinned { position: relative; height: 600px; }
+  .pinned figure { position: absolute; margin: 0; }
+  .pinned .mag { width: 64%; left: 0; top: 0; transform: rotate(-2.5deg); box-shadow: 0 34px 80px rgba(0, 0, 0, .28); }
+  .pinned .card2 { width: 42%; right: 2%; bottom: 0; transform: rotate(3deg); box-shadow: 0 26px 60px rgba(0, 0, 0, .26); }
+  .pinned figcaption { position: absolute; top: 100%; margin-top: 10px; font: italic 400 14px var(--text); color: var(--soft); }
+  .notes { list-style: none; margin: 0; padding: 0; }
+  .notes li { padding: 16px 0; border-top: 1px solid rgba(0, 0, 0, .18); }
+  .notes small { display: block; font: 600 12px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .notes b { display: block; font: 700 27px/1.15 var(--display); margin: 4px 0 2px; }
+  .notes span { font: italic 400 18px var(--text); }
+
+
+  /* ---------- fashion pages ---------- */
+  .fashion { padding: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: start; background: #efe5df; }
+  .fashion .left { margin: 0; position: sticky; top: 0; height: var(--screen, 100vh); }
+  .fashion .left img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; cursor: zoom-in; }
+  .fashion .left figcaption { position: absolute; left: var(--gutter); bottom: 26px; font: italic 400 16px var(--text); color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .5); }
+  .fashion .right { padding: clamp(60px, 7vw, 110px) var(--gutter) clamp(80px, 8vw, 120px) clamp(36px, 5vw, 80px); }
+  .fashion .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: end; }
+  .fashion .cols > div { display: grid; gap: 26px; }
+  .fashion .right figure { margin: 0; }
+  .fashion .right img { width: 100%; aspect-ratio: var(--ar, 3 / 4); object-fit: cover; object-position: var(--op, 50% 25%); cursor: zoom-in; }
+
+  /* ---------- watch list ---------- */
+  .watch { color: #fbf3ee; background: radial-gradient(50% 70% at 72% 18%, rgba(255, 190, 190, .16), transparent 70%), radial-gradient(80% 90% at 30% 100%, #5a1020, var(--claret) 55%, #1c0409); }
+  .watch .kick, .watch .card .n { color: #ff9aa2; }
+  .watch .note, .watch .card small { color: #d8c3bd; }
+  .watch .card .bed { box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+  .watch .inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: .8fr 2fr; gap: clamp(30px, 5vw, 80px); }
+  .watch .note { margin: 0; max-width: 26ch; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 34px); align-items: start; }
+  .card { margin: 0; }
+  .card .bed { position: relative; overflow: hidden; background: #ddd; box-shadow: 0 24px 60px rgba(0, 0, 0, .16); }
+  .card .bed .whole { width: 100%; height: auto; }
+  .card .n { display: block; margin-top: 14px; font: 600 12px var(--ui); letter-spacing: .12em; color: var(--red); }
+  .card b { display: block; font: italic 600 22px/1.15 var(--display); margin: 2px 0 4px; }
+  .card small { font: 400 15px/1.4 var(--text); color: var(--soft); }
+  .card:nth-child(2) { margin-top: 60px; }
+
+  /* ---------- index ---------- */
+  .index { background: #f7efeb url(assets/bg/p2-wash.webp) 50% 50% / cover no-repeat; }
+  .index .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 30px; max-width: 1240px; margin: 0 auto 26px; }
+  .index .head p { margin: 0; color: var(--soft); }
+  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; max-width: 1240px; margin: 0 auto; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-top: 1px solid rgba(0, 0, 0, .12); }
+  .list b { font: 600 17px/1.25 var(--display); }
+  .list i { grid-row: 2; font: italic 400 15px var(--text); color: var(--soft); }
+  .list em { font-style: italic; color: var(--red); }
+  .list span { grid-row: 1 / 3; grid-column: 2; font: 500 13px var(--ui); color: var(--soft); padding-top: 3px; }
+  .list.clip { max-height: 760px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .more-credits { display: block; margin: 18px auto 0; background: none; border: 1px solid var(--ink); color: var(--ink); padding: 12px 22px; font: 600 15px var(--ui); cursor: pointer; }
+
+  /* ---------- back cover ---------- */
+  .back { position: relative; background: #0e0e0e; color: #f4f1ec; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; height: var(--screen, 100vh); overflow: hidden; }
+  .back .copy { padding: clamp(40px, 6vw, 100px) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+  .back figure { min-height: 0; }
+  .back h2 { color: #fff; font-size: clamp(52px, 6.4vw, 104px); }
+  .back .mail { font: italic 600 clamp(30px, 3.4vw, 52px)/1.1 var(--display); color: #fff; text-decoration: none; border-bottom: 2px solid var(--red); align-self: start; padding: 6px 0 6px; }
+  .back .mail:hover { color: #ff8088; }
+  .back .row { display: flex; gap: 8px 28px; flex-wrap: wrap; margin-top: 26px; }
+  .back .row a { font: 600 15px var(--ui); color: #f4f1ec; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .4); padding: 14px 0 6px; }
+  .back .row a:hover { border-color: #fff; }
+  .back .row a { min-width: 44px; text-align: center; }
+  .back figure { margin: 0; }
+  .back figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .colophon { grid-column: 1 / -1; padding: 22px var(--gutter) 30px; font: 400 13px var(--ui); color: #8d8882; border-top: 1px solid rgba(255, 255, 255, .1); margin: 0; }
+  .colophon a { color: #f4f1ec; }
+
+  /* lightbox (carin.js) */
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(14, 14, 14, .94); }
+  .lightbox img { max-width: 92vw; max-height: 88vh; width: auto; }
+  .lightbox button { position: fixed; top: 50%; background: none; border: 0; color: #fff; font: 300 54px/1 var(--ui); cursor: pointer; padding: 10px 18px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; } .lb-close { top: 14px !important; right: 10px; font-size: 40px !important; }
+
+  @media (max-width: 1100px) { .tn-links li.x:not(:nth-child(2)) { display: none; } }
+  @media (max-width: 1000px) {
+    .folio { display: none; }
+    .reel .wrap, .bc, .press, .fashion, .back, .watch .inner { grid-template-columns: 1fr; }
+    .bc-shot { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+    .bc .fest { margin: 0; }
+    .slate ul { grid-template-columns: 1fr 1fr; }
+    .stack { --sh: min(calc(var(--screen, 100svh) * .5), 520px); right: auto; left: calc(50% - var(--cw) / 2); margin-top: 0; top: 70px; }
+    .who { left: var(--gutter); right: var(--gutter); max-width: none; top: auto; bottom: calc(var(--screen, 100svh) * .05); transform: none; text-align: center; }
+    .who .btns { justify-content: center; }
+    .cover h1 span + span { padding-left: 0; }
+    .press .pinned { height: 70vw; max-height: 620px; }
+    .fashion .left { position: relative; height: calc(var(--screen, 100svh) * .8); }
+    .back { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .back .copy { padding: 44px var(--gutter) 26px; }
+    .back h2 { font-size: clamp(44px, 11vw, 72px); }
+    .list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 18px; }
+    .cover { min-height: 520px; }
+    html { scroll-padding-top: 58px; }
+    .topnav { gap: 12px; padding: 8px var(--gutter); } .topnav.solid { padding-top: 4px; padding-bottom: 4px; }
+    .tn-links li.x { display: none; }
+    .tn-links { gap: 10px; } .tn-links a { font-size: 11.5px; letter-spacing: .1em; } .tn-links a.tn-cta { padding: 9px 12px 7px; }
+    .tn-issue { font-size: 0; } .tn-issue::before { content: 'CS'; font: 400 24px/1 var(--display); letter-spacing: .02em; }
+    .tn-who { font-size: 0; } .tn-who::before { content: 'CS'; font: 400 24px/1 var(--display); }
+    .stack { --sh: calc(var(--screen, 100svh) * .43); top: 60px; }
+    .cover h1 { font-size: clamp(52px, 15vw, 72px); }
+    .who .kick { display: none; }
+    .who .role { margin: 10px 0 16px; font-size: 15px; }
+    .btn { min-height: 46px; padding: 0 18px; font-size: 14px; }
+    .mc.b1 { --x: -18%; } .mc.b3 { --x: 12%; }
+    .slate ul { grid-template-columns: 1fr; }
+    .reel .player { height: auto; }
+    .screen-frame { width: min(100%, 360px); }
+    [data-shape=wide] .screen-frame { width: 100%; }
+    .cards, .list { grid-template-columns: 1fr; }
+    .fashion .cols { gap: 14px; } .fashion .cols > div { gap: 14px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards .card:nth-child(3) { display: none; }
+    .card:nth-child(2) { margin-top: 0; }
+    .card b { font-size: 18px; }
+    .press .pinned { height: 116vw; }
+    .pinned .mag { width: 62%; }
+    .pinned .card2 { width: 46%; right: 0; bottom: 44px; }
+  }
+  @media (max-width: 380px) { .tn-links a[href="#portraits"] { display: none; } }
+  @media (pointer: coarse) {
+    .tn-name { padding: 9px 6px 9px 0; min-width: 44px; }
+    .tn-links a { min-width: 44px; text-align: center; }
+    .tn-links a { padding: 15px 0 13px; } .tn-links a.tn-cta { padding: 14px 12px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .mc, .js .mc .flash, .js .mc.front::after, .js .who > * { animation: none; }
+    .js .wreath .leaf, .js .wreath .stem { transition: none; }
+    .js .wreath:not(.in) .leaf { transform: none; opacity: 1; } .js .wreath:not(.in) .stem { stroke-dashoffset: 0; }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <nav class="topnav" aria-label="Sections">
+    <a class="tn-name" href="#top" aria-label="Carin Smolinski, top"><span class="tn-issue">The Feature · Winter 2026</span><span class="tn-who">Carin Smolinski</span></a>
+    <ul class="tn-links">
+      <li><a href="#reel">Reel</a></li>
+      <li class="x"><a href="#story">Behind the camera</a></li>
+      <li class="x"><a href="#press">Press</a></li>
+      <li><a href="#portraits">Portraits</a></li>
+      <li class="x"><a href="#streaming">Watch</a></li>
+      <li><a href="#index">Credits</a></li>
+      <li><a class="tn-cta" href="#bookings">Bookings</a></li>
+    </ul>
+  </nav>
+  <div class="stack" aria-hidden="true"><div class="tilt">
+    <figure class="mc b1" style="--op:50% 30%"><img src="assets/photos/glow-800.webp" alt=""></figure>
+    <figure class="mc b2" style="--op:50% 20%"><img src="assets/photos/denim-800.webp" alt=""></figure>
+    <figure class="mc b3" style="--op:50% 25%"><img src="assets/photos/silver-pink-800.webp" alt=""></figure>
+    <figure class="mc front"><img src="assets/photos/ruffle-fade-800.webp" srcset="assets/photos/ruffle-fade-800.webp 800w, assets/photos/ruffle-fade.webp 1139w" sizes="(max-width:700px) 70vw, 40vw" alt="" fetchpriority="high"><p class="mh"><small>THE</small>Feature</p><p class="cl"><small>Cover story</small><b>“Women over 50, we aren’t dead yet.”</b></p><i class="flash"></i></figure>
+  </div></div>
+  <div class="who">
+    <p class="kick" style="--n:0">On the cover</p>
+    <h1 style="--n:1"><span>Carin</span> <span>Smolinski</span></h1>
+    <p class="role" style="--n:2">Actor, director, producer · Vancouver</p>
+    <div class="btns" style="--n:3">
+      <a class="btn solid" href="https://www.instagram.com/carinsmolinski/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a class="btn line" href="https://www.imdb.com/name/nm16639668/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2.5" fill="currentColor"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="8.4" fill="#3b0a14">IMDb</text></svg>IMDb</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="spread reel" id="reel">
+  <div class="wrap" data-screen>
+    <div class="player">
+      <div class="screen-frame">
+        <video src="assets/video/vertical-reel.mp4" poster="assets/photos/poster-vertical-reel.webp" preload="none" playsinline></video>
+        <button class="screen-go" aria-label="Play the demo reel"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <div>
+      <p class="kick">Watch</p>
+      <h2>The reel</h2>
+      <p class="dek">Vertical series are shot for the phone. Start with the demo, then the scenes.</p>
+      <button class="tab on" aria-pressed="true" data-src="assets/video/vertical-reel.mp4" data-poster="assets/photos/poster-vertical-reel.webp" data-ratio="608 / 1080" data-title="Demo reel"><i>1</i><b>Demo reel</b><small>2:50</small></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/desires-die-hard.mp4" data-poster="assets/photos/poster-desires-die-hard.webp" data-ratio="608 / 1080" data-title="Desires Die Hard"><i>2</i><b>Desires Die Hard, as Mrs. Macmillan</b><small>0:49</small></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/ceos-forgotten-bride.mp4" data-poster="assets/photos/poster-ceos-forgotten-bride.webp" data-ratio="608 / 1080" data-title="The CEO's Forgotten Bride"><i>3</i><b>The CEO’s Forgotten Bride, as Cathy Diesel</b><small>0:42</small></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/ill-be-missing-you.mp4" data-poster="assets/photos/poster-ill-be-missing-you.webp" data-ratio="16 / 9" data-title="I'll Be Missing You"><i>4</i><b>I’ll Be Missing You</b><small>0:20</small></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/dead-fish.mp4" data-poster="assets/photos/poster-dead-fish.webp" data-ratio="16 / 9" data-title="Dead Fish"><i>5</i><b>Dead Fish</b><small>0:28</small></button>
+    </div>
+  </div>
+  <p class="folio l">4<b>Carin Smolinski</b></p><p class="folio r">The reel<b>5</b></p>
+</section>
+
+<article class="spread story" id="story">
+  <div class="bc">
+    <div class="bc-copy">
+      <p class="kick">Behind the camera</p>
+      <h2>“Women over 50, we aren’t dead yet.”</h2>
+      <p class="deck">She came back to acting at 50, then started making the stories she wanted to see. With her company, WEC Films, she writes, directs and produces.</p>
+      <div class="fest">
+        <p class="kick">Short film, 2024</p>
+        <h3>Butterfly Wings</h3>
+        <p class="by">Written, directed and produced by Carin, who also plays Miss Lulu</p>
+        <div class="laurels">
+          <div class="wreath" data-in><p><small>Winner</small><em>Best Actress</em><strong>Vancouver Indie Short Fest</strong></p></div>
+          <div class="wreath" data-in><p><small>Winner</small><em>Best First-Time Director</em><strong>Indie Short Fest</strong></p></div>
+          <div class="wreath nom" data-in><p><small>Nominee</small><em>Best Actress</em><strong>Cannes Indie Int’l Film Fest</strong></p></div>
+        </div>
+      </div>
+    </div>
+    <figure class="bc-shot" data-gallery><img src="assets/photos/directing-800.webp" srcset="assets/photos/directing-800.webp 800w, assets/photos/directing.webp 1414w" sizes="(max-width:1000px) 100vw, 50vw" data-full="assets/photos/directing.webp" alt="Carin directing Tides of Desire on a beach at sunset" loading="lazy">
+      <figcaption>Directing <i>Tides of Desire</i></figcaption></figure>
+  </div>
+
+  <div class="slate">
+    <p class="kick">Writer · Director · Producer</p>
+    <h3>Her slate</h3>
+    <ul data-slate></ul>
+  </div>
+
+  <div class="press" id="press">
+    <div>
+      <p class="kick">In the press</p>
+      <ul class="notes">
+        <li><small>Cover story, March 2026</small><b>Eyes on Hollywood</b><span>“The Rise of Vertical Micro-Drama”</span></li>
+        <li><small>Speaker, December 2026</small><b>Whistler Film Festival</b><span>“Navigating the Micro-Drama Revolution”</span></li>
+        <li><small>Panels</small><b>Vertfest, LA Vertical Drama Market, Verticon</b><span>“The Future of Verticals” at Vertfest</span></li>
+        <li><small>Nominee, 2026</small><b>The Verties</b><span>Lady Regent</span></li>
+      </ul>
+    </div>
+    <div class="pinned" data-gallery>
+      <figure class="mag"><img src="assets/photos/cover-800.webp" data-full="assets/photos/cover.webp" alt="Eyes on Hollywood cover, March 2026, with Carin Smolinski" loading="lazy"></figure>
+      <figure class="card2"><img src="assets/photos/signing.webp" data-full="assets/photos/signing.webp" alt="Carin signing photo cards for fans" loading="lazy"><figcaption>Signing for fans at Verticon</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<section class="spread fashion" id="portraits">
+  <figure class="left" data-gallery><img src="assets/photos/denim-800.webp" srcset="assets/photos/denim-800.webp 800w, assets/photos/denim.webp 1440w" sizes="(max-width:1000px) 100vw, 50vw" data-full="assets/photos/denim.webp" alt="Carin Smolinski in a denim jacket" loading="lazy"></figure>
+  <div class="right" data-gallery>
+    <p class="kick">Fashion</p>
+    <h2>The portraits</h2>
+    <div class="cols">
+      <div>
+        <figure style="--ar:6/5;--op:50% 40%"><img src="assets/photos/glow-800.webp" srcset="assets/photos/glow-800.webp 800w, assets/photos/glow.webp 1440w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/glow.webp" alt="Carin Smolinski, close-up headshot" loading="lazy"></figure>
+        <figure style="--ar:4/5;--op:50% 25%"><img src="assets/photos/silver-pink-800.webp" srcset="assets/photos/silver-pink-800.webp 800w, assets/photos/silver-pink.webp 1440w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/silver-pink.webp" alt="Carin Smolinski, headshot on pink" loading="lazy"></figure>
+        <figure style="--ar:1/1;--op:50% 30%"><img src="assets/photos/silver-sage-800.webp" srcset="assets/photos/silver-sage-800.webp 800w, assets/photos/silver-sage.webp 1440w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/silver-sage.webp" alt="Carin Smolinski, headshot on sage" loading="lazy"></figure>
+        <figure style="--ar:4/5;--op:50% 30%"><img src="assets/photos/blazer-800.webp" srcset="assets/photos/blazer-800.webp 800w, assets/photos/blazer.webp 1179w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/blazer.webp" alt="Carin Smolinski in a white blazer" loading="lazy"></figure>
+      </div>
+      <div>
+        <figure style="--ar:3/4;--op:50% 20%"><img src="assets/photos/silver-white-800.webp" srcset="assets/photos/silver-white-800.webp 800w, assets/photos/silver-white.webp 1440w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/silver-white.webp" alt="Carin Smolinski, headshot in white" loading="lazy"></figure>
+        <figure style="--ar:3/4;--op:50% 35%"><img src="assets/photos/boho-800.webp" srcset="assets/photos/boho-800.webp 800w, assets/photos/boho.webp 1440w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/boho.webp" alt="Carin Smolinski in an embroidered top, seated" loading="lazy"></figure>
+        <figure style="--ar:3/4;--op:50% 25%"><img src="assets/photos/silver-blush-800.webp" srcset="assets/photos/silver-blush-800.webp 800w, assets/photos/silver-blush.webp 1440w" sizes="(max-width:1000px) 50vw, 24vw" data-full="assets/photos/silver-blush.webp" alt="Carin Smolinski, headshot on blush" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+  <p class="folio l">24<b>Carin Smolinski</b></p><p class="folio r">Portraits<b>25</b></p>
+</section>
+
+<section class="spread watch" id="streaming">
+  <div class="inner">
+    <div><p class="kick">Watch list</p><h2>Now streaming</h2><p class="note">Three series to start with, all on your phone.</p></div>
+    <div class="cards">
+      <figure class="card"><div class="bed"><img class="whole" src="assets/posters/desires-die-hard.webp" srcset="assets/posters/desires-die-hard-400.webp 400w, assets/posters/desires-die-hard.webp 528w" sizes="(max-width:700px) 45vw, 260px" alt="Desires Die Hard poster" loading="lazy"></div><span class="n">2025</span><b>Desires Die Hard</b><small>as Mrs. Macmillan.</small></figure>
+      <figure class="card"><div class="bed"><img class="whole" src="assets/posters/our-dirty-little-secrets-800.webp" srcset="assets/posters/our-dirty-little-secrets-400.webp 400w, assets/posters/our-dirty-little-secrets-800.webp 800w" sizes="(max-width:700px) 45vw, 260px" alt="Our Dirty Little Secrets poster" loading="lazy"></div><span class="n">2024</span><b>Our Dirty Little Secrets</b><small>as Clara.</small></figure>
+      <figure class="card"><div class="bed"><img class="whole" src="assets/posters/your-worthless-ex-wife-is-a-top-expert.webp" srcset="assets/posters/your-worthless-ex-wife-is-a-top-expert-400.webp 400w, assets/posters/your-worthless-ex-wife-is-a-top-expert.webp 720w" sizes="(max-width:700px) 45vw, 260px" alt="Your Worthless Ex-Wife Is a Top Expert poster" loading="lazy"></div><span class="n">2026</span><b>Your Worthless Ex-Wife Is a Top Expert</b><small>as Bella Knight.</small></figure>
+    </div>
+  </div>
+</section>
+
+<section class="spread index" id="index">
+  <div class="head"><div><p class="kick">Index</p><h2>Credits</h2></div><p>Thirty-three vertical series since 2024, plus shorts and a TV movie. <a class="link" href="assets/carin-smolinski-resume.pdf" download>Download the résumé</a></p></div>
+  <div class="list" data-list></div>
+</section>
+</main>
+
+<footer class="back" id="bookings">
+  <div class="copy">
+    <p class="kick">Back cover</p>
+    <h2>Casting &amp; bookings</h2>
+    <a class="mail" href="mailto:carinsmo@mac.com">carinsmo@mac.com</a>
+    <div class="row">
+      <a href="https://www.instagram.com/carinsmolinski/" rel="noopener">Instagram</a>
+      <a href="https://www.imdb.com/name/nm16639668/" rel="noopener">IMDb</a>
+      <a href="https://www.instagram.com/wec.films/" rel="noopener">WEC Films</a>
+    </div>
+  </div>
+  <figure><img src="assets/photos/carpet-800.webp" srcset="assets/photos/carpet-800.webp 800w, assets/photos/carpet.webp 1440w" sizes="(max-width:1000px) 100vw, 50vw" alt="Carin on the Whistler Film Festival red carpet" loading="lazy"></figure>
+  <p class="colophon">&copy; 2026 Carin Smolinski <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Carin Smolinski's official site</span></p>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script src="assets/carin.js" defer></script>
+<script src="assets/picker.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  /* ---- Sticky menu: turns into the paper running header once the cover has gone; marks the section you're in ---- */
+  const nav = document.querySelector('.topnav'), links = [...nav.querySelectorAll('.tn-links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))), coverEl = document.querySelector('.cover');
+  let tick = 0;
+  const navTick = () => { tick = 0; nav.classList.toggle('solid', scrollY > coverEl.offsetHeight - 60);
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  addEventListener('scroll', () => tick || (tick = requestAnimationFrame(navTick)), { passive: true }); navTick();
+
+  /* ---- The cover stack leans toward the pointer (desktop only, transform only) ---- */
+  const tilt = document.querySelector('.stack .tilt'), cover = document.querySelector('.cover');
+  if (tilt && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) { let f = 0;
+    cover.addEventListener('pointermove', e => { if (f) return; f = requestAnimationFrame(() => { f = 0;
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; tilt.style.transform = `rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg)`; }); });
+    cover.addEventListener('pointerleave', () => tilt.style.transform = ''); }
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const ART = { 'Tides of Desire': 'assets/posters/tides-of-desire-400.webp', 'Beneath Crimson Sails': 'assets/posters/beneath-crimson-sails-400.webp',
+    'Childless Cat Lady': 'assets/photos/slate-ccl-400.webp', 'GILFS': 'assets/photos/slate-gilfs-400.webp' };
+  document.querySelector('[data-slate]').innerHTML = BEHIND.map(b => `<li><span class="art">${ART[b.t] ? `<img src="${ART[b.t]}" alt="${esc(b.t)} poster" loading="lazy">` : `<i>${esc(b.t[0])}</i>`}</span>`
+    + `<span><b>${esc(b.t)}</b><span class="kind">${esc(b.kind)}</span><span class="jobs">${b.jobs.split(' · ').map(j => `<span>${esc(j)}</span>`).join('')}</span>${b.note ? `<span class="note">${esc(b.note)}</span>` : ''}</span></li>`).join('');
+  const kind = c => c.kind === 'Vertical series' ? '' : ', ' + c.kind;
+  const rows = CREDITS.map(c => `<li><b>${esc(c.t)}</b><i>${c.bill ? `<em>${esc(c.bill)}</em>` : (c.role === 'Recurring' ? 'Recurring' : 'as ' + esc(c.role))}${kind(c)}</i><span>${c.y || ''}</span></li>`);
+  const host = document.querySelector('[data-list]');
+  balanceCols(host, rows, innerWidth <= 700 ? 1 : innerWidth <= 1000 ? 2 : 3);
+  if (innerWidth <= 700) { host.classList.add('clip'); const b = document.createElement('button'); b.type = 'button'; b.className = 'more-credits';
+    b.textContent = `Show all ${CREDITS.length} credits`; b.onclick = () => { host.classList.remove('clip'); b.remove(); }; host.after(b); }
+});
+</script>
+</body>
+</html>

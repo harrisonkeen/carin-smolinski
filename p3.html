@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Carin Smolinski · MicroDramaMama · website concept</title>
+<meta name="description" content="Website concept for Carin Smolinski, aka MicroDramaMama: vertical drama actress, award-winning director, independent producer and industry speaker. Not her official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/leather-800.webp" fetchpriority="high">
+<!-- Package 3 · Prime Time. Round 7 (2026-12-09): rebuilt from Carin's own brief (content + positioning; her look notes taken lightly).
+     A dark room lit only by screens. Hero wow: a fanned wall of vertical screens powers on from the centre out; her portrait in the
+     middle, her scenes PLAYING on the side screens (muted clips that change channel when they end), behind-the-camera stills
+     crossfading on the outer pair, and a sparse drift of lit dust in the screens' light.
+     Brief order on one page: hero (alias + four titles) → highlights (her laurels + clickable stats) → about (two equal pathways,
+     The Actress / The Filmmaker, + beyond entertainment) → featured production (Young Cowboy vs. My First Love + first-look trailer)
+     → the reel → now streaming → lights up → behind the camera (Tides of Desire achievements, Butterfly Wings, Beneath Crimson Sails,
+     slate, licensing) → speaking (upcoming vs past) → press & media (tiles) → awards (hers vs her productions') → credits → let's connect.
+     Big Shoulders Display + Hanken Grotesk. Accent #ff3d63 on clickables only; champagne only on laurels and wins.
+     Round-6 page kept as index-v6-p3.html. -->
+<style>
+  :root {
+    --black: #000;
+    --night: #070a14;
+    --night-2: #0c1222;
+    --wine: #16060b;
+    --studio: #ece8e1;
+    --text: #f3f0ea;
+    --soft: #a3a8b4;
+    --hot: #ff3d63;
+    --gold: #c9a56a;
+    --glow: 150, 175, 255;
+    --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --ui: 'Hanken Grotesk', system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--black); }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--black); color: var(--text); font: 400 17px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+  h2 { font: 800 clamp(48px, 7vw, 104px)/.9 var(--display); letter-spacing: .005em; text-transform: uppercase; margin: 0 0 .35em; }
+  h3 { margin: 0; }
+  .deck { margin: 0 0 22px; font: italic 400 clamp(20px, 1.9vw, 26px)/1.35 var(--ui); color: var(--text); max-width: 32ch; }
+  .soft { color: var(--soft); }
+  .link { display: inline-flex; align-items: center; gap: 10px; color: var(--hot); font: 700 15px var(--ui); letter-spacing: .04em; text-decoration: none; padding: 10px 0; }
+  .link::after { content: ''; width: 26px; height: 2px; background: currentColor; transition: width .25s; }
+  .link:hover::after { width: 40px; }
+  .link.white { color: var(--text); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 30px; }
+
+  /* ---------- bar ---------- */
+  /* sticky menu: plain type over the wall, then (past the hero) a dark glass strip with a pink on-air line;
+     the section you're in gets a live dot */
+  html { scroll-padding-top: 62px; }
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gutter); transition: padding .3s; }
+  .bar::before { content: ''; position: absolute; inset: 0; background: rgba(4, 5, 10, .9); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+                 opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+                background: linear-gradient(90deg, transparent, var(--hot) 18%, var(--hot) 82%, transparent); box-shadow: 0 0 14px 1px rgba(255, 61, 99, .55);
+                transform: scaleX(0); transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .bar.solid { padding-top: 6px; padding-bottom: 6px; }
+  .bar.solid::before { opacity: 1; }
+  .bar.solid::after { transform: none; }
+  .bar > * { position: relative; }
+  .mono { display: inline-block; min-width: 44px; padding: 8px 8px 8px 0; font: 900 22px var(--display); letter-spacing: .08em; text-decoration: none; }
+  .bar ul { display: flex; gap: clamp(18px, 2.4vw, 32px); list-style: none; margin: 0; padding: 0; }
+  .bar ul a { position: relative; display: inline-block; font: 500 14px var(--ui); text-decoration: none; color: rgba(243, 240, 234, .78); padding: 12px 0; transition: color .2s; }
+  .bar ul a::before { content: ''; position: absolute; left: -11px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+                      background: var(--hot); box-shadow: 0 0 8px 1px var(--hot); opacity: 0; transform: scale(.3); transition: opacity .25s, transform .25s; }
+  .bar ul a:hover, .bar ul a.on { color: var(--text); }
+  .bar ul a.on::before { opacity: 1; transform: none; animation: onair 1.8s ease-in-out infinite; }
+  .bar ul a.cta { color: var(--hot); font-weight: 700; }
+  .bar ul a.cta:hover, .bar ul a.cta.on { color: #ff8099; }
+  @keyframes onair { 50% { opacity: .35; } }
+
+  /* ---------- hero: the wall ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 560px; max-height: 1000px; overflow: hidden; background: var(--black); }
+  .hero .glow { position: absolute; inset: -10% -20% 0; background: radial-gradient(48% 46% at 50% 42%, rgba(var(--glow), .24), rgba(var(--glow), .07) 45%, transparent 72%); opacity: 0; animation: fade 1.6s .35s ease-out forwards; }
+  .wall { --sh: min(calc(var(--screen, 100svh) * .6), 560px); position: absolute; left: 50%; top: calc(var(--screen, 100svh) * .1 + 20px); transform: translateX(-50%);
+          display: flex; align-items: flex-start; gap: clamp(14px, 1.6vw, 26px); perspective: 1300px; }
+  .scr { position: relative; margin: 0; flex: none; height: calc(var(--sh) * var(--f)); aspect-ratio: 9 / 16; margin-top: calc(var(--sh) * (1 - var(--f)) / 2);
+         transform: rotateY(calc(var(--k) * 13deg)) translateZ(calc(var(--a) * -40px)); transform-origin: 50% 50%; }
+  .scr .glass { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; background: #05060a;
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px rgba(var(--glow), .16); }
+  .scr img, .scr video { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 22%); display: block; }
+  .scr video { background: #05060a; }
+  .scr .glass::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 2; }
+  .scr .ref { position: absolute; left: 0; right: 0; top: calc(100% + 10px); height: 34%; overflow: hidden; border-radius: 10px; opacity: .22; }
+  .scr .ref img { transform: scaleY(-1); height: 300%; object-position: var(--op, 50% 22%); }
+  .scr .ref::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .35), #000 75%); }
+  .scr.mid .glass { border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 40px 140px rgba(var(--glow), .32); }
+  .scr.zap .glass::after { animation: zap .32s steps(3) 1; }
+  @keyframes zap { 0% { opacity: .85; } 100% { opacity: 0; } }
+  /* outer pair: behind-the-camera stills crossfade with a slow push-in */
+  .scr.gal .glass img { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .scr.gal .glass img.on { opacity: 1; animation: push 9s linear both; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.09); } }
+  /* power-on: a lit line opens to a full screen, centre first */
+  .js .scr .glass { animation: on .62s var(--d) cubic-bezier(.2, .7, .2, 1) both; }
+  .js .scr .glass::after { animation: flash .9s var(--d) ease-out both; }
+  .js .scr .ref { animation: fade .9s calc(var(--d) + .3s) ease-out both; }
+  @keyframes on { 0% { transform: scale(.35, .006); opacity: 0; } 12% { opacity: 1; } 45% { transform: scale(1, .006); } 100% { transform: none; } }
+  @keyframes flash { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } }
+  /* atmosphere: sparse lit dust drifting up through the screens' light (canvas, sprite-drawn) */
+  .motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 3s ease; }
+  .motes.on { opacity: 1; }
+  .hero h1 { position: absolute; left: 0; right: 0; bottom: calc(var(--screen, 100svh) * .07 + 54px); margin: 0; text-align: center; z-index: 3;
+             font: 900 clamp(72px, 11.6vw, 186px)/.82 var(--display); letter-spacing: .01em; text-transform: uppercase;
+             color: #fff; text-shadow: 0 0 60px rgba(var(--glow), .35), 0 2px 30px rgba(0, 0, 0, .8); }
+  .js .hero h1 { animation: lit 1.3s .15s ease-out both; }
+  @keyframes lit { from { color: #9ba1ad; text-shadow: none; } }
+  .hero .meta { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(var(--screen, 100svh) * .07); display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 28px; z-index: 3; }
+  .hero .meta span { font: 500 15px var(--ui); letter-spacing: .06em; color: rgba(243, 240, 234, .82); }
+  .hero .meta .aka { font-style: italic; letter-spacing: .02em; color: var(--text); }
+  .play { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 15px var(--ui); letter-spacing: .04em; padding: 8px 0; }
+  .play i { width: 34px; height: 34px; border-radius: 50%; background: var(--hot); display: grid; place-items: center; box-shadow: 0 0 30px rgba(255, 61, 99, .5); transition: transform .2s; }
+  .play i svg { width: 11px; margin-left: 3px; }
+  .play:hover i { transform: scale(1.08); }
+
+  .sec { position: relative; padding: clamp(80px, 11vw, 150px) var(--gutter); }
+
+  /* ---------- highlights: her laurels + clickable stats ---------- */
+  .honours { position: relative; background: var(--black); padding: clamp(34px, 4.5vw, 56px) var(--gutter) clamp(50px, 6vw, 80px); text-align: center; }
+  .laurels { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px; }
+  .wreath { display: inline-flex; align-items: center; color: var(--gold); }
+  .wreath svg { height: 100px; width: auto; aspect-ratio: 100 / 160; overflow: visible; flex: none; }
+  .wreath svg.r { transform: scaleX(-1); }
+  .wreath .stem { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .wreath .leaf { fill: currentColor; transform-box: fill-box; transform-origin: 0% 50%; }
+  .wreath p { margin: 0 -18px; display: grid; justify-items: center; gap: 3px; max-width: 120px; text-align: center; }
+  .wreath small { font: 700 9.5px/1.3 var(--ui); letter-spacing: .18em; text-transform: uppercase; }
+  .wreath em { font: 800 17px/1 var(--display); font-style: normal; text-transform: uppercase; }
+  .wreath strong { font: 700 9.5px/1.35 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+  .js .wreath:not(.in) .stem { stroke-dashoffset: 1; }
+  .js .wreath .stem { stroke-dasharray: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.45, .1, .3, 1); }
+  .js .wreath:not(.in) .leaf { transform: scale(0); opacity: 0; }
+  .js .wreath .leaf { transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), opacity .3s; transition-delay: calc(.3s + var(--i) * 45ms); }
+  .honours .laurels { gap: 10px clamp(18px, 3vw, 50px); }
+  .honours .wreath { color: var(--gold); }
+  .honours .wreath small { color: var(--soft); }
+  .honours .wreath em { color: var(--text); }
+  .honours .wreath strong { color: var(--gold); }
+  .stats { list-style: none; margin: clamp(40px, 5vw, 64px) auto 0; padding: 0; max-width: 1240px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px clamp(20px, 3vw, 44px); text-align: left; }
+  .stats a { display: block; height: 100%; text-decoration: none; border-top: 1px solid rgba(255, 255, 255, .18); padding: 16px 0 6px; transition: border-color .25s; }
+  .stats b { display: block; font: 900 clamp(52px, 5.6vw, 84px)/.9 var(--display); letter-spacing: .01em; }
+  .stats span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--soft); }
+  .stats i { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 700 13px var(--ui); letter-spacing: .06em; font-style: normal; color: var(--hot); }
+  .stats i::after { content: ''; width: 18px; height: 2px; background: currentColor; transition: width .25s; }
+  .stats a:hover { border-color: var(--hot); }
+  .stats a:hover i::after { width: 30px; }
+
+  /* ---------- about: two equal pathways ---------- */
+  .about { background: linear-gradient(var(--black), var(--night) 30%, var(--night)); }
+  .about .head { max-width: 1240px; margin: 0 auto clamp(40px, 5vw, 70px); display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 5vw, 90px); align-items: end; }
+  .about h2 { margin: 0; }
+  .about .head p { margin: 0; color: var(--soft); max-width: 44ch; }
+  .about .head p + p { margin-top: 14px; }
+  .paths { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
+  .path { position: relative; display: block; text-decoration: none; }
+  .path .pic { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: #05060a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 120px rgba(var(--glow), .16); }
+  .path .pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 30%); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .path:hover .pic img { transform: scale(1.04); }
+  .path .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .78)); }
+  .path h3 { position: absolute; left: 22px; bottom: 16px; z-index: 1; margin: 0; font: 900 clamp(40px, 4.4vw, 68px)/.9 var(--display); text-transform: uppercase; }
+  .path h3 small { display: block; font: 600 12px var(--ui); letter-spacing: .16em; color: rgba(243, 240, 234, .8); margin-bottom: 6px; }
+  .path p { margin: 18px 0 4px; max-width: 40ch; color: var(--text); }
+  .path .link { pointer-events: none; }
+  .beyond { max-width: 1240px; margin: clamp(46px, 6vw, 80px) auto 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); display: grid; grid-template-columns: 180px 1fr; gap: 10px 30px; }
+  .beyond b { font: 800 24px/1 var(--display); text-transform: uppercase; }
+  .beyond p { margin: 0; color: var(--soft); max-width: 70ch; }
+
+  /* ---------- featured production: Young Cowboy vs. My First Love ---------- */
+  .first { background: radial-gradient(55% 60% at 66% 42%, rgba(255, 168, 92, .13), transparent 70%), linear-gradient(var(--night), var(--black) 40%); }
+  .first .wrap { --stage: min(calc(var(--screen, 100svh) * .76), 720px); max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) auto minmax(0, .62fr); gap: clamp(26px, 3.6vw, 60px); align-items: center; }
+  .first h2 { font-size: clamp(48px, 5.4vw, 86px); }
+  .first .copy p { margin: 0 0 14px; color: var(--soft); max-width: 46ch; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0 18px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .14); border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 15px; }
+  .facts dt { font: 600 12px/1.9 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  .facts dd { margin: 0; }
+  .first .buzz { font-size: 15px; }
+  .first .buzz b { color: var(--text); }
+  .first .player { width: calc(var(--stage) * .5625); }
+  .first .screen-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 50px 140px rgba(255, 168, 92, .22); }
+  .first .cap { margin: 12px 0 0; font-size: 13px; color: var(--soft); text-align: center; }
+  .first .key { margin: 0; align-self: end; transform: translateY(-30px); }
+  .first .key img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 100px rgba(0, 0, 0, .6); cursor: zoom-in; }
+  .first .key figcaption { margin-top: 10px; font-size: 13px; color: var(--soft); }
+
+  /* ---------- screening room ---------- */
+  .room { background: linear-gradient(var(--black), var(--night) 22%, var(--night-2)); }
+  /* round 4: the list column never moves; the player owns a fixed stage and the frame changes shape inside it (tall 9:16 / wide 16:9) */
+  .room .wrap { --stage: min(calc(var(--screen, 100svh) * .76), 720px); display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 18px clamp(28px, 4vw, 64px); align-items: center; max-width: 1280px; margin: 0 auto; }
+  .room .lead { grid-row: span 2; }
+  .room .lead .deck { margin-bottom: 14px; }
+  .room .lead p.soft { max-width: 30ch; margin: 0 0 26px; }
+  .tabs { display: grid; gap: 8px; }
+  .tab { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; text-align: left; padding: 8px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .04);
+         color: var(--text); cursor: pointer; font: inherit; transition: background .2s; }
+  .tab img { width: 44px; height: 66px; object-fit: cover; border-radius: 5px; opacity: .8; }
+  .tab b { display: block; font: 700 15px/1.25 var(--ui); }
+  .tab small { color: var(--soft); font-size: 13px; }
+  .tab:hover { background: rgba(255, 255, 255, .08); }
+  .tab.on { background: rgba(255, 61, 99, .14); box-shadow: inset 3px 0 var(--hot); }
+  .tab.on img { opacity: 1; }
+  .player { position: relative; height: var(--stage); display: flex; align-items: center; justify-content: center; min-width: 0; }
+  .player::before { content: ''; position: absolute; inset: -18% -60%; background: radial-gradient(closest-side, rgba(var(--glow), .2), transparent); pointer-events: none; }
+  .screen-frame { --ratio: 608 / 1080; --r: .563; position: relative; aspect-ratio: var(--ratio); width: min(100%, calc(var(--stage) * var(--r))); height: auto;
+                  border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 50px 140px rgba(var(--glow), .28); }
+  .screen-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 82px; height: 82px; border-radius: 50%; border: 0; background: var(--hot); color: #fff; cursor: pointer;
+               display: grid; place-items: center; box-shadow: 0 0 50px rgba(255, 61, 99, .55); transition: transform .2s, opacity .3s; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 12px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 600 12px var(--ui); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--hot); }
+  .rc-time { font: 500 12px var(--ui); color: rgba(255, 255, 255, .78); white-space: nowrap; }
+  .now { grid-column: 2; justify-self: center; text-align: center; margin: 0; }
+  .now small { display: block; color: var(--soft); font-size: 14px; margin-bottom: 6px; }
+  .now b { display: block; font: 800 clamp(28px, 2.8vw, 40px)/.95 var(--display); text-transform: uppercase; }
+
+  /* ---------- now streaming ---------- */
+  .streaming { background: linear-gradient(var(--night-2), var(--wine) 40%); }
+  .streaming .inner { display: grid; grid-template-columns: .8fr 2fr; gap: clamp(30px, 5vw, 80px); align-items: end; max-width: 1240px; margin: 0 auto; }
+  .streaming p.note { color: var(--soft); max-width: 28ch; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.2vw, 30px); align-items: start; }
+  .card { margin: 0; }
+  .card .bed { position: relative; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 90px rgba(255, 61, 99, .16); }
+  .card .bed .whole { width: 100%; height: auto; }
+  .card b { display: block; margin-top: 16px; font: 700 17px/1.3 var(--ui); }
+  .card small { color: var(--soft); font-size: 14px; }
+  .card:nth-child(2) { transform: translateY(-40px); }
+
+  /* ---------- lights up: the one bright room ---------- */
+  .lights { background: var(--studio); color: #121212; padding-top: clamp(60px, 7vw, 100px); }
+  .lights > * { position: relative; }
+  .lights h2 { text-align: right; color: #121212; max-width: 1240px; margin: 0 auto .5em; }
+  .prints { display: grid; grid-template-columns: 1fr 1.12fr .94fr 1.06fr; gap: clamp(14px, 2.2vw, 34px); align-items: end; max-width: 1320px; margin: 0 auto; }
+  .prints .col { display: grid; gap: clamp(14px, 2.2vw, 34px); will-change: transform; }
+  .prints figure { margin: 0; position: relative; }
+  .prints img { width: 100%; aspect-ratio: var(--ar, 4 / 5); object-fit: cover; object-position: var(--op, 50% 30%); cursor: zoom-in;
+                box-shadow: 0 30px 60px rgba(0, 0, 0, .22), 0 6px 14px rgba(0, 0, 0, .12); }
+  .prints figcaption { position: absolute; left: 12px; bottom: 10px; font: 600 12px var(--ui); letter-spacing: .04em; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+  .prints .col:nth-child(2) figure:first-child { margin: 0 -14% 0 0; z-index: 2; }
+  .prints .col:nth-child(2) figure:first-child img { box-shadow: 0 50px 90px rgba(0, 0, 0, .35); }
+  .lights .spot { position: absolute; top: -20%; left: 50%; width: 120%; height: 90%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 255, 255, .9), transparent); pointer-events: none; }
+
+  /* ---------- behind the camera: directing + producing ---------- */
+  .behind { background: var(--black); padding-left: 0; padding-right: 0; padding-bottom: clamp(70px, 9vw, 120px); }
+  .behind .inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(30px, 4vw, 70px); }
+  .behind .shot { margin: 0; position: relative; }
+  .behind .shot img { width: 100%; height: min(calc(var(--screen, 100svh) * .9), 860px); object-fit: cover; object-position: 30% 50%;
+                      -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+  .behind figcaption { position: absolute; left: var(--gutter); bottom: 18px; font-size: 13px; color: rgba(255, 255, 255, .8); }
+  .behind .copy { padding-right: var(--gutter); }
+  .behind .copy p { color: var(--soft); max-width: 44ch; margin: 0 0 30px; }
+  .quote { margin: 0; padding-left: 22px; border-left: 2px solid rgba(255, 255, 255, .25); font: italic 400 clamp(22px, 2.1vw, 30px)/1.32 var(--ui); max-width: 26ch; }
+  .quote cite { display: block; margin-top: 12px; font: 500 13px var(--ui); letter-spacing: .08em; color: var(--soft); font-style: normal; }
+  .prod-wrap { max-width: 1240px; margin: clamp(60px, 8vw, 110px) auto 0; padding: 0 var(--gutter); box-sizing: content-box; }
+  .tides { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(26px, 4vw, 64px); align-items: center; }
+  .tides .post { margin: 0; }
+  .tides .post img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 110px rgba(80, 170, 220, .18); cursor: zoom-in; }
+  .tides h3, .pair h3 { font: 900 clamp(40px, 4.4vw, 70px)/.9 var(--display); text-transform: uppercase; }
+  .tides .sub, .pair .sub { margin: 8px 0 14px; font: 600 13px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+  .tides p { margin: 0; color: var(--soft); max-width: 50ch; }
+  .nums { list-style: none; padding: 0; margin: 26px 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px clamp(26px, 4vw, 60px); }
+  .nums b { display: block; font: 900 clamp(44px, 4.6vw, 70px)/.9 var(--display); }
+  .nums span { font-size: 14px; color: var(--soft); }
+  .tides .win { font-size: 15px; color: var(--text); }
+  .tides .win b { color: var(--gold); font-weight: 700; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); margin-top: clamp(50px, 6vw, 80px); }
+  .pair article { border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 20px; }
+  .pair h3 { font-size: clamp(34px, 3.4vw, 52px); }
+  .pair p { margin: 0; color: var(--soft); max-width: 44ch; }
+  .pair .win { margin-top: 12px; color: var(--text); font-size: 15px; }
+  .pair .win b { color: var(--gold); font-weight: 700; }
+  .slate-h { margin: clamp(56px, 7vw, 90px) 0 0; font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .jobs { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 40px; }
+  .jobs li { border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 14px; }
+  .jobs b { display: block; font: 800 24px/1 var(--display); text-transform: uppercase; }
+  .jobs span { display: block; font-size: 14px; color: var(--text); margin-top: 6px; }
+  .jobs small { display: block; font-size: 13px; color: var(--soft); }
+  .license { margin-top: clamp(50px, 6vw, 80px); padding: clamp(24px, 3vw, 36px); border-radius: 14px; background: linear-gradient(110deg, rgba(var(--glow), .09), rgba(255, 61, 99, .07)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+             display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; align-items: center; }
+  .license b { display: block; font: 800 30px/1 var(--display); text-transform: uppercase; margin-bottom: 8px; }
+  .license p { margin: 0; color: var(--soft); max-width: 60ch; }
+
+  /* ---------- speaking ---------- */
+  .speak { background: linear-gradient(var(--black), var(--night) 50%); }
+  .speak .inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; max-width: 1240px; margin: 0 auto; }
+  .speak .copy p { color: var(--soft); max-width: 44ch; margin: 0 0 24px; }
+  .pinned { position: relative; height: 560px; }
+  .pinned figure { position: absolute; margin: 0; }
+  .pinned .mag { width: 62%; left: 4%; top: 0; transform: rotate(-3deg); box-shadow: 0 40px 100px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .1); }
+  .pinned .card2 { width: 44%; right: 0; bottom: 0; transform: rotate(4deg); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
+  .pinned figcaption { position: absolute; top: 100%; margin-top: 10px; font-size: 13px; color: var(--soft); }
+  .events { max-width: 1240px; margin: clamp(60px, 7vw, 100px) auto 0; display: grid; grid-template-columns: .85fr 1.15fr; gap: 30px clamp(30px, 5vw, 80px); }
+  .events h3 { font: 700 12px var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); margin-bottom: 10px; }
+  .events ul { list-style: none; margin: 0; padding: 0; }
+  .events li { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .events b { display: block; font: 800 28px/1.05 var(--display); text-transform: uppercase; }
+  .events span { display: block; margin-top: 4px; font-size: 15px; color: var(--soft); }
+  .events .next li { position: relative; padding-left: 20px; }
+  .events .next li::before { content: ''; position: absolute; left: 0; top: 26px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(var(--glow), .9); }
+  .events .next b { font-size: 34px; }
+  .topics { max-width: 1240px; margin: clamp(50px, 6vw, 80px) auto 0; display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: end; }
+  .topics ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .topics li { padding: 8px 14px; border-radius: 30px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); font-size: 14px; }
+  .topics h3 { font: 700 12px var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+
+  /* ---------- press & media: tiles ---------- */
+  .press { background: linear-gradient(var(--night), var(--black) 50%); }
+  .press .head { max-width: 1240px; margin: 0 auto clamp(34px, 4vw, 56px); display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .press .head h2 { margin: 0; }
+  .press .head .deck { margin: 0; }
+  .tiles { max-width: 1240px; margin: 0 auto; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+  .tile { margin: 0; }
+  .tile .face { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; display: grid; place-items: center; padding: 22px; text-align: center;
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 80px rgba(var(--glow), .1); }
+  .tile .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 30%); cursor: zoom-in; }
+  .tile .mast { font: 900 clamp(34px, 3.4vw, 54px)/.9 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+  .tile .mast small { display: block; margin-top: 10px; font: 600 11px var(--ui); letter-spacing: .2em; }
+  .tile .kind { display: block; margin-top: 14px; font: 600 11px var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .tile b { display: block; margin-top: 4px; font: 700 17px/1.3 var(--ui); }
+  .tile span { display: block; font-size: 14px; color: var(--soft); }
+  .face.eoh { background: var(--studio); color: #121212; }
+  .face.eoh .mast { font-style: italic; font-weight: 800; }
+  .face.bcb { background: #0d2540; color: #f3f0ea; }
+  .face.btv { background: #2a0a14; color: #f6dfe3; }
+  .face.bdb { background: var(--night-2); color: #e7ecff; }
+  .press .kit { max-width: 1240px; margin: 30px auto 0; color: var(--soft); }
+
+  /* ---------- awards ---------- */
+  .awards { background: var(--night-2); }
+  .awards .inner { max-width: 1240px; margin: 0 auto; }
+  .awards .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(30px, 5vw, 80px); }
+  .awards h3 { font: 700 12px var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); margin-bottom: 10px; }
+  .awards ul { list-style: none; margin: 0; padding: 0; }
+  .awards li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .awards li b { font: 800 26px/1.05 var(--display); text-transform: uppercase; }
+  .awards li span { grid-column: 1; font-size: 14px; color: var(--soft); }
+  .awards li em { grid-row: 1 / span 2; grid-column: 2; font: 700 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: var(--soft); }
+  .awards li em.w { color: var(--gold); }
+
+  /* ---------- credits ---------- */
+  .credits { background: var(--night); }
+  .credits .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto 30px; }
+  .credits .head p { color: var(--soft); margin: 0 0 1.2em; }
+  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; max-width: 1240px; margin: 0 auto; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .list b { display: block; font: 600 16px/1.3 var(--ui); }
+  .list span { font-size: 14px; color: var(--soft); }
+  .list em { font-style: normal; color: var(--hot); font-weight: 700; }
+  .list.clip { max-height: 760px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .more-credits { display: block; margin: 18px auto 0; background: none; border: 1px solid rgba(255, 255, 255, .3); color: var(--text); border-radius: 30px; padding: 12px 22px; font: 600 15px var(--ui); cursor: pointer; }
+
+  /* ---------- let's connect (one screen tall) ---------- */
+  .book { background: #000 url(assets/bg/p1-ambient.webp) 70% 40% / cover no-repeat; height: var(--screen, 100vh); min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+          padding-top: clamp(24px, 5vh, 60px); padding-bottom: 0; }
+  .book .inner { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(30px, 5vw, 80px); max-width: 1240px; width: 100%; margin: 0 auto; flex: 1; min-height: 0; }
+  .book h2 { font-size: clamp(56px, 8vw, 128px); margin-bottom: .25em; }
+  .book .who { margin: 0 0 18px; color: var(--soft); font-size: 15px; }
+  .book .who b { color: var(--text); font-weight: 700; }
+  .mail { display: inline-block; font: 800 clamp(28px, 3.3vw, 48px)/1 var(--display); color: var(--hot); text-decoration: none; text-transform: uppercase; letter-spacing: .02em; padding: 6px 0; border-bottom: 3px solid; overflow-wrap: anywhere; }
+  .asks { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
+  .asks a { display: inline-block; padding: 8px 14px; border-radius: 30px; font: 500 14px var(--ui); text-decoration: none; color: var(--text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transition: box-shadow .2s, color .2s; }
+  .asks a:hover { box-shadow: inset 0 0 0 1px var(--hot); color: #fff; }
+  .asks a { position: relative; }
+  .asks a::after { content: ''; position: absolute; inset: -4px -2px; }
+  .book .links { margin-top: 14px; }
+  .book::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 70% at 78% 45%, rgba(255, 61, 99, .16), transparent 70%), linear-gradient(90deg, rgba(0, 0, 0, .55), transparent 55%); pointer-events: none; }
+  .book > * { position: relative; }
+  .book .scr2 { margin: 0; justify-self: end; height: min(calc(var(--screen, 100vh) * .72), 720px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 50px 160px rgba(255, 61, 99, .28); }
+  .book .scr2 img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .colophon { max-width: 1240px; width: 100%; margin: 0 auto; padding: 18px 0 calc(18px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--soft); }
+  .colophon a { color: var(--text); }
+
+  /* lightbox (carin.js) */
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(0, 0, 0, .94); }
+  .lightbox img { max-width: 92vw; max-height: 88vh; width: auto; }
+  .lightbox button { position: fixed; top: 50%; background: none; border: 0; color: #fff; font: 300 54px/1 var(--ui); cursor: pointer; padding: 10px 18px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; } .lb-close { top: 14px !important; right: 10px; font-size: 40px !important; }
+
+  /* ---------- tablets ---------- */
+  @media (max-width: 1100px) {
+    .scr[data-k="-3"], .scr[data-k="3"] { display: none; }
+    .bar ul li.wide { display: none; }
+    .room .wrap { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); }
+    .first .wrap { grid-template-columns: minmax(0, 1fr) auto; }
+    .first .key { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .streaming .inner, .speak .inner, .book .inner, .about .head, .events, .topics { grid-template-columns: 1fr; }
+    .behind .inner { grid-template-columns: 1fr; }
+    .behind .shot img { height: calc(var(--screen, 100svh) * .62); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+    .behind .copy { padding: 0 var(--gutter); margin-top: -90px; position: relative; }
+    .behind figcaption { top: 18px; bottom: auto; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+    .first .wrap { grid-template-columns: 1fr; justify-items: center; }
+    .first .copy { justify-self: stretch; }
+    .tides { grid-template-columns: minmax(160px, 220px) 1fr; }
+    .jobs { grid-template-columns: 1fr 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .list { grid-template-columns: 1fr 1fr; }
+    .license { grid-template-columns: 1fr; }
+    .book .inner { gap: 18px; align-content: center; }
+    .book .scr2 { justify-self: start; height: calc(var(--screen, 100vh) * .3); }
+  }
+  @media (max-width: 860px) {
+    .hero h1 { bottom: calc(var(--screen, 100svh) * .07 + 92px); }
+    .hero .meta { gap: 4px 24px; }
+    .hero .meta .roles { flex-basis: 100%; text-align: center; order: -1; }
+  }
+  /* ---------- phones ---------- */
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    .bar ul li:not(.keep) { display: none; }
+    .hero { min-height: 520px; }
+    .wall { --sh: min(calc(var(--screen, 100svh) * .5), 440px); top: calc(var(--screen, 100svh) * .09 + 10px); gap: 12px; }
+    .scr[data-k="-2"], .scr[data-k="2"] { display: none; }
+    .scr { transform: rotateY(calc(var(--k) * 16deg)); }
+    .hero h1 { font-size: clamp(56px, 19vw, 92px); bottom: calc(var(--screen, 100svh) * .04 + 116px); }
+    .hero h1 span { display: block; }
+    .hero .meta { bottom: calc(var(--screen, 100svh) * .04 + 46px); gap: 2px 16px; }
+    .hero .meta span { font-size: 13px; letter-spacing: .03em; }
+    .hero .meta .roles { flex-basis: 100%; text-align: center; order: -1; }
+    .stats { gap: 14px 18px; }
+    .stats span { font-size: 14px; }
+    .paths, .pair, .tiles { grid-template-columns: 1fr; }
+    .path h3 { left: 16px; bottom: 12px; }
+    .beyond { grid-template-columns: 1fr; }
+    .first .player { width: min(100%, 340px); height: auto; }
+    .room .wrap { grid-template-columns: 1fr; justify-items: center; }
+    .room .lead { justify-self: stretch; grid-row: auto; }
+    .now { grid-column: auto; }
+    .player { height: auto; width: 100%; }
+    .tabs { grid-template-columns: 1fr; }
+    .screen-frame { width: min(100%, 360px); }
+    [data-shape=wide] .screen-frame { width: 100%; }
+    .first .screen-frame { width: 100%; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards .card:nth-child(3) { display: none; }
+    .card:nth-child(2) { transform: none; }
+    .prints { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .prints .col { gap: 12px; }
+    .prints .col:nth-child(2) figure:first-child { margin: 0; }
+    .lights h2 { text-align: left; }
+    .tides { grid-template-columns: 1fr; }
+    .tides .post { max-width: 240px; }
+    .nums { grid-template-columns: repeat(3, auto); gap: 10px 22px; }
+    .nums b { font-size: 40px; }
+    .pinned { height: 112vw; }
+    .jobs, .list { grid-template-columns: 1fr; }
+    .events b { font-size: 24px; } .events .next b { font-size: 28px; }
+    .awards .cols { grid-template-columns: 1fr; }
+    .awards li b { font-size: 22px; }
+    .honours { padding: 26px 10px 54px; }
+    .honours .laurels { gap: 6px 2px; }
+    .honours .wreath svg { height: 52px; }
+    .honours .wreath p { margin: 0 -10px; max-width: 80px; gap: 2px; }
+    .honours .wreath small, .honours .wreath strong { font-size: 7.5px; letter-spacing: .04em; }
+    .honours .wreath em { font-size: 13px; }
+    .stats { padding: 0 10px; }
+    /* contact, phone version: copy on top, the cape screen fills what is left of the one screen, colophon always visible */
+    .book { justify-content: flex-start; padding-top: calc(var(--screen, 100vh) * .05); background-position: 50% 85%; }
+    .book::before { background: radial-gradient(90% 45% at 50% 78%, rgba(255, 61, 99, .2), transparent 70%), linear-gradient(180deg, rgba(0, 0, 0, .6), transparent 45%); }
+    .book .inner { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; gap: 16px; }
+    .book h2 { font-size: clamp(44px, 13vw, 64px); }
+    .book .who { margin-bottom: 10px; font-size: 13px; }
+    .mail { font-size: clamp(22px, 6.6vw, 30px); padding: 8px 0; }
+    .asks { margin-top: 14px; gap: 6px; }
+    .asks a { padding: 7px 11px; font-size: 13px; }
+    .book .links { margin-top: 6px; gap: 0 20px; }
+    .book .links .link::after { display: none; }
+    .book .scr2 { justify-self: stretch; width: 100%; height: 100%; aspect-ratio: auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 24px 80px rgba(255, 61, 99, .3); }
+    .book .scr2 img { object-position: 50% 22%; }
+    .colophon { padding-top: 12px; }
+  }
+  @media (max-width: 380px) {
+    .asks li:nth-child(n+5) { display: none; }
+    .wall { --sh: min(calc(var(--screen, 100svh) * .46), 400px); }
+    .hero h1 { font-size: 17vw; bottom: calc(var(--screen, 100svh) * .04 + 158px); }
+    .hero .meta { gap: 4px 10px; }
+    .hero .meta span { font-size: 12px; letter-spacing: .02em; }
+    .hero .meta .roles { max-width: 250px; margin: 0 auto; line-height: 1.45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .scr .glass, .js .scr .glass::after, .js .scr .ref, .hero .glow, .js .hero h1 { animation: none; opacity: 1; }
+    .js .scr .glass::after { opacity: 0; }
+    .scr.gal .glass img.on { animation: none; }
+    .bar ul a.on::before { animation: none; }
+    .js .wreath .leaf, .js .wreath .stem { transition: none; }
+    .js .wreath:not(.in) .leaf { transform: none; opacity: 1; } .js .wreath:not(.in) .stem { stroke-dashoffset: 0; }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <nav class="bar" aria-label="Sections">
+    <a class="mono" href="#top" aria-label="Carin Smolinski, top">CS</a>
+    <ul>
+      <li class="wide"><a href="#about">About</a></li>
+      <li class="keep"><a href="#screen">Acting</a></li>
+      <li class="keep"><a href="#productions">Productions</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#press">Press</a></li>
+      <li class="wide"><a href="#awards">Awards</a></li>
+      <li class="keep"><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wall" data-wall aria-hidden="true">
+    <figure class="scr gal" data-k="-3" style="--k:-3;--a:3;--f:.52;--d:1.12s;--op:35% 50%"><div class="glass"><img class="on" src="assets/photos/directing-400.webp" alt=""><img alt=""></div><div class="ref"><img src="assets/photos/directing-400.webp" alt=""></div></figure>
+    <figure class="scr tv" data-k="-2" data-clip="lips" style="--k:-2;--a:2;--f:.64;--d:.9s"><div class="glass"><video muted playsinline preload="none" poster="assets/video/wall/w-lips.webp"></video></div><div class="ref"><img src="assets/video/wall/w-lips.webp" alt=""></div></figure>
+    <figure class="scr tv" data-k="-1" data-clip="carpet" style="--k:-1;--a:1;--f:.8;--d:.66s;--op:50% 30%"><div class="glass"><video muted playsinline preload="none" poster="assets/video/wall/w-carpet.webp"></video></div><div class="ref"><img src="assets/video/wall/w-carpet.webp" alt=""></div></figure>
+    <figure class="scr mid" data-k="0" style="--k:0;--a:0;--f:1;--d:.3s;--op:52% 20%"><div class="glass"><img src="assets/photos/leather-800.webp" srcset="assets/photos/leather-800.webp 800w, assets/photos/leather.webp 1365w" sizes="320px" alt="Carin Smolinski, portrait"></div><div class="ref"><img src="assets/photos/leather-400.webp" alt=""></div></figure>
+    <figure class="scr tv" data-k="1" data-clip="cowgirl" style="--k:1;--a:1;--f:.8;--d:.66s"><div class="glass"><video muted playsinline preload="none" poster="assets/video/wall/w-cowgirl.webp"></video></div><div class="ref"><img src="assets/video/wall/w-cowgirl.webp" alt=""></div></figure>
+    <figure class="scr tv" data-k="2" data-clip="queen" style="--k:2;--a:2;--f:.64;--d:.9s"><div class="glass"><video muted playsinline preload="none" poster="assets/video/wall/w-queen.webp"></video></div><div class="ref"><img src="assets/video/wall/w-queen.webp" alt=""></div></figure>
+    <figure class="scr gal" data-k="3" style="--k:3;--a:3;--f:.52;--d:1.12s"><div class="glass"><img class="on" src="assets/photos/porch-400.webp" alt=""><img alt=""></div><div class="ref"><img src="assets/photos/porch-400.webp" alt=""></div></figure>
+  </div>
+  <canvas class="motes" aria-hidden="true"></canvas>
+  <h1><span>Carin</span> <span>Smolinski</span></h1>
+  <div class="meta">
+    <span class="aka">aka MicroDramaMama</span>
+    <span class="roles">Vertical actress · Director · Producer · Industry speaker</span>
+    <a class="play" href="#screen"><i><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></i>Watch the reel</a>
+  </div>
+</header>
+
+<main>
+<section class="honours" aria-label="Career highlights">
+  <div class="laurels">
+    <div class="wreath" data-in><p><small>Nominee</small><em>Best Matriarch</em><strong>Vertical Drama Love Fan Awards</strong></p></div>
+    <div class="wreath" data-in><p><small>Nominee</small><em>Lady Regent</em><strong>The Verties 2026</strong></p></div>
+    <div class="wreath" data-in><p><small>Winner</small><em>Best Director</em><strong>Butterfly Wings</strong></p></div>
+    <div class="wreath" data-in><p><small>Winner</small><em>Best First-Time Director</em><strong>Butterfly Wings</strong></p></div>
+    <div class="wreath" data-in><p><small>Winner</small><em>Best Actress</em><strong>Butterfly Wings</strong></p></div>
+  </div>
+  <ul class="stats">
+    <li><a href="#credits"><b>30</b><span>vertical drama series</span><i>Credits</i></a></li>
+    <li><a href="#productions"><b>5.3M+</b><span>TikTok views for <em>Tides of Desire</em>, which she wrote, directed and produced</span><i>Productions</i></a></li>
+    <li><a href="#first-love"><b>120K</b><span>TikTok views in 24 hours for the first look at her new series</span><i>Featured</i></a></li>
+    <li><a href="#speaking"><b>6</b><span>industry stages, from Whistler to VertiCon to MicroDramaFest</span><i>Speaking</i></a></li>
+  </ul>
+</section>
+
+<section class="sec about" id="about">
+  <div class="head">
+    <h2>In front of the camera. Behind the camera.</h2>
+    <div>
+      <p>Carin Smolinski is a Vancouver-based actress, director, writer and independent producer working at the forefront of the rapidly evolving international vertical microdrama industry.</p>
+      <p>Known within the vertical drama community as MicroDramaMama, she is particularly passionate about creating meaningful, multidimensional roles for mature women.</p>
+    </div>
+  </div>
+  <div class="paths">
+    <a class="path" href="#screen">
+      <div class="pic" style="--op:50% 28%"><img src="assets/photos/r-hat.webp" alt="Carin in a cowboy hat, from her reel" loading="lazy"><h3><small>In front of the camera</small>The Actress</h3></div>
+      <p>Recognizable vertical drama actress, sought-after matriarch and romantic leading lady.</p>
+      <span class="link">Watch the reel</span>
+    </a>
+    <a class="path" href="#productions">
+      <div class="pic" style="--op:40% 40%"><img src="assets/photos/bcb-set-800.webp" srcset="assets/photos/bcb-set-800.webp 800w, assets/photos/bcb-set.webp 1440w" sizes="(max-width:700px) 100vw, 50vw" alt="Carin on a microdrama set beside the camera rig" loading="lazy"><h3><small>Behind the camera</small>The Filmmaker</h3></div>
+      <p>Independent producer, director, creator, writer and advocate for the evolution of vertical storytelling.</p>
+      <span class="link">See her productions</span>
+    </a>
+  </div>
+  <div class="beyond">
+    <b>Beyond entertainment</b>
+    <p>In 1998, she founded ABC International School in Tokyo, Japan. She also founded and subsequently sold <i>Tokyo Families</i> magazine. Her decades of entrepreneurial experience inform her approach to filmmaking.</p>
+  </div>
+</section>
+
+<section class="sec first" id="first-love">
+  <div class="wrap" data-screen>
+    <div class="copy">
+      <h2>Young Cowboy vs. My First Love</h2>
+      <p class="deck">The woman at the centre of two generations of cowboys.</p>
+      <p>When a woman returns to the ranch she left behind decades earlier, she finds herself torn between the first love she never forgot and a younger cowboy who knows exactly what he wants.</p>
+      <dl class="facts">
+        <dt>Format</dt><dd>41 episodes · romantic drama</dd>
+        <dt>Starring</dt><dd>Carin Smolinski, Steven Morana, Mark James</dd>
+        <dt>Director</dt><dd>Dom Cutrupi</dd>
+        <dt>Camera</dt><dd>Indiana Wilson</dd>
+        <dt>Filmed</dt><dd>Pemberton, British Columbia · WEC Films</dd>
+      </dl>
+      <p class="buzz">Created, written, produced and independently financed by Carin. Early promotional content drew <b>120,000 TikTok views within its first 24 hours.</b></p>
+      <div class="links">
+        <a class="link" href="mailto:carinsmolinski@gmail.com?subject=Screening%20request%3A%20Young%20Cowboy%20vs.%20My%20First%20Love">Request a screening</a>
+        <a class="link white" href="mailto:carinsmolinski@gmail.com?subject=Distribution%20%26%20licensing%3A%20Young%20Cowboy%20vs.%20My%20First%20Love">Distribution &amp; licensing</a>
+      </div>
+    </div>
+    <div>
+      <div class="player">
+        <div class="screen-frame" style="--ratio: 9 / 16; --r: .5625">
+          <video src="assets/video/first-love-trailer.mp4" poster="assets/photos/poster-first-love-trailer.webp" preload="none" playsinline></video>
+          <button class="screen-go" aria-label="Play the first-look trailer"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <p class="cap">First-look trailer, shot in Pemberton</p>
+    </div>
+    <figure class="key" data-gallery><img src="assets/photos/yc-poster-800.webp" srcset="assets/photos/yc-poster-400.webp 400w, assets/photos/yc-poster-800.webp 800w, assets/photos/yc-poster.webp 940w" sizes="(max-width:1100px) 0px, 22vw" data-full="assets/photos/yc-poster.webp" alt="Young Cowboy vs. My First Love key art: Carin between her two cowboys" loading="lazy"><figcaption>Key art · WEC Films</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec room" id="screen">
+  <div class="wrap" data-screen>
+    <div class="lead">
+      <h2>The reel</h2>
+      <p class="deck">Commanding matriarchs. Complex women. Unconventional leading ladies.</p>
+      <p class="soft">Start with the demo reel, then pick a scene.</p>
+      <div class="tabs">
+        <button class="tab on" aria-pressed="true" data-src="assets/video/vertical-reel.mp4" data-poster="assets/photos/poster-vertical-reel.webp" data-ratio="608 / 1080" data-title="Demo reel"><img src="assets/photos/poster-vertical-reel-400.webp" alt="" loading="lazy"><span><b>Demo reel</b><small>vertical series · 2:50</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/desires-die-hard.mp4" data-poster="assets/photos/poster-desires-die-hard.webp" data-ratio="608 / 1080" data-title="Desires Die Hard"><img src="assets/photos/poster-desires-die-hard-400.webp" alt="" loading="lazy"><span><b>Desires Die Hard</b><small>as Mrs. Macmillan · 0:49</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/ceos-forgotten-bride.mp4" data-poster="assets/photos/poster-ceos-forgotten-bride.webp" data-ratio="608 / 1080" data-title="The CEO's Forgotten Bride"><img src="assets/photos/r-cathy-400.webp" alt="" loading="lazy"><span><b>The CEO's Forgotten Bride</b><small>as Cathy Diesel · 0:42</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/ill-be-missing-you.mp4" data-poster="assets/photos/poster-ill-be-missing-you.webp" data-ratio="16 / 9" data-title="I'll Be Missing You"><img src="assets/photos/poster-ill-be-missing-you-400.webp" alt="" loading="lazy"><span><b>I'll Be Missing You</b><small>widescreen scene · 0:20</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/dead-fish.mp4" data-poster="assets/photos/poster-dead-fish.webp" data-ratio="16 / 9" data-title="Dead Fish"><img src="assets/photos/poster-dead-fish-400.webp" alt="" loading="lazy"><span><b>Dead Fish</b><small>widescreen scene · 0:28</small></span></button>
+      </div>
+    </div>
+    <div class="player">
+      <div class="screen-frame">
+        <video src="assets/video/vertical-reel.mp4" poster="assets/photos/poster-vertical-reel.webp" preload="none" playsinline></video>
+        <button class="screen-go" aria-label="Play the demo reel"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <p class="now" aria-live="polite"><small>Now playing</small><b data-now>Demo reel</b></p>
+  </div>
+</section>
+
+<section class="sec streaming" id="streaming">
+  <div class="inner">
+    <div>
+      <h2>Now streaming</h2>
+      <p class="note">Three series to start with.</p>
+    </div>
+    <div class="cards">
+      <figure class="card"><div class="bed"><img class="whole" src="assets/posters/till-we-meet-again-800.webp" srcset="assets/posters/till-we-meet-again-400.webp 400w, assets/posters/till-we-meet-again-800.webp 800w" sizes="(max-width:700px) 45vw, 260px" alt="Till We Meet Again poster" loading="lazy"></div><b>Till We Meet Again</b><small>as Diane Salem · 2025</small></figure>
+      <figure class="card"><div class="bed"><img class="whole" src="assets/posters/mr-governor-let-go-of-our-baby-800.webp" srcset="assets/posters/mr-governor-let-go-of-our-baby-400.webp 400w, assets/posters/mr-governor-let-go-of-our-baby-800.webp 800w" sizes="(max-width:700px) 45vw, 260px" alt="Mr. Governor, Let Go of Our Baby poster" loading="lazy"></div><b>Mr. Governor, Let Go of Our Baby</b><small>as Vanessa Foster · 2025 · the matriarch role behind her Best Matriarch nomination</small></figure>
+      <figure class="card"><div class="bed"><img class="whole" src="assets/posters/you-fired-a-genius-surgeon-800.webp" srcset="assets/posters/you-fired-a-genius-surgeon-400.webp 400w, assets/posters/you-fired-a-genius-surgeon-800.webp 800w" sizes="(max-width:700px) 45vw, 260px" alt="You Fired a Genius Surgeon poster" loading="lazy"></div><b>You Fired a Genius Surgeon</b><small>as Katherine Vale · 2025</small></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec lights" id="portraits">
+  <div class="spot" aria-hidden="true"></div>
+  <h2>Lights up</h2>
+  <div class="prints" data-gallery>
+    <div class="col" data-par=".05">
+      <figure style="--ar:3/5;--op:50% 25%"><img src="assets/photos/crown-800.webp" srcset="assets/photos/crown-800.webp 800w, assets/photos/crown.webp 960w" sizes="(max-width:700px) 50vw, 25vw" data-full="assets/photos/crown.webp" alt="Carin in a crown and a black and gold gown on a period set" loading="lazy"><figcaption>On set, crowned</figcaption></figure>
+      <figure style="--ar:1/1;--op:50% 35%"><img src="assets/photos/silver-teal-800.webp" srcset="assets/photos/silver-teal-800.webp 800w, assets/photos/silver-teal.webp 1440w" sizes="(max-width:700px) 50vw, 25vw" data-full="assets/photos/silver-teal.webp" alt="Carin Smolinski, headshot on teal" loading="lazy"></figure>
+    </div>
+    <div class="col" data-par="-.04">
+      <figure style="--ar:4/5;--op:50% 30%"><img src="assets/photos/r-smile.webp" data-full="assets/photos/r-smile.webp" alt="Carin as Mrs. Macmillan, smiling, in Desires Die Hard" loading="lazy"><figcaption>Desires Die Hard</figcaption></figure>
+      <figure style="--ar:4/3;--op:50% 40%"><img src="assets/photos/rally-800.webp" srcset="assets/photos/rally-800.webp 800w, assets/photos/rally.webp 1414w" sizes="(max-width:700px) 50vw, 28vw" data-full="assets/photos/rally.webp" alt="Carin on the rally set of Mr. Governor, Let Go of Our Baby" loading="lazy"><figcaption>Mr. Governor, Let Go of Our Baby</figcaption></figure>
+    </div>
+    <div class="col" data-par=".07">
+      <figure style="--ar:3/4;--op:45% 30%"><img src="assets/photos/monitor-800.webp" srcset="assets/photos/monitor-800.webp 800w, assets/photos/monitor.webp 835w" sizes="(max-width:700px) 50vw, 24vw" data-full="assets/photos/monitor.webp" alt="Carin in a fur coat, seen on the camera monitor" loading="lazy"><figcaption>On the monitor</figcaption></figure>
+      <figure style="--ar:4/5;--op:50% 25%"><img src="assets/photos/silver-fur-800.webp" srcset="assets/photos/silver-fur-800.webp 800w, assets/photos/silver-fur.webp 1440w" sizes="(max-width:700px) 50vw, 24vw" data-full="assets/photos/silver-fur.webp" alt="Carin Smolinski in white fur" loading="lazy"></figure>
+    </div>
+    <div class="col" data-par="-.03">
+      <figure style="--ar:5/6;--op:50% 22%"><img src="assets/photos/lettie-800.webp" srcset="assets/photos/lettie-800.webp 800w, assets/photos/lettie.webp 1440w" sizes="(max-width:700px) 50vw, 26vw" data-full="assets/photos/lettie.webp" alt="Carin Smolinski, headshot" loading="lazy"></figure>
+      <figure style="--ar:3/4;--op:50% 30%"><img src="assets/photos/r-shawl.webp" data-full="assets/photos/r-shawl.webp" alt="Carin in a fur-trimmed shawl in Second Chance with My First Love" loading="lazy"><figcaption>Second Chance with My First Love</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec behind" id="productions">
+  <div class="inner">
+    <figure class="shot"><img src="assets/photos/directing-800.webp" srcset="assets/photos/directing-800.webp 800w, assets/photos/directing.webp 1414w" sizes="(max-width:900px) 100vw, 50vw" alt="Carin directing Tides of Desire on a beach at sunset" loading="lazy">
+      <figcaption>Directing <i>Tides of Desire</i>, Costa Rica</figcaption></figure>
+    <div class="copy">
+      <h2>Behind the camera</h2>
+      <p class="deck">Elevated storytelling for the smallest screen.</p>
+      <p>Through her production company, WEC Films, she is helping demonstrate that independent filmmakers can create compelling, internationally distributed microdramas outside the traditional platform commissioning model.</p>
+      <blockquote class="quote">“Compelling storytelling doesn’t require the degradation of women.”<cite>Carin Smolinski, on directing</cite></blockquote>
+    </div>
+  </div>
+  <div class="prod-wrap">
+    <article class="tides">
+      <figure class="post" data-gallery><img src="assets/posters/tides-of-desire-800.webp" srcset="assets/posters/tides-of-desire-400.webp 400w, assets/posters/tides-of-desire-800.webp 800w" sizes="(max-width:700px) 240px, 300px" data-full="assets/posters/tides-of-desire.webp" alt="Tides of Desire poster" loading="lazy"></figure>
+      <div>
+        <h3>Tides of Desire</h3>
+        <p class="sub">50-episode romantic microdrama · Costa Rica</p>
+        <p>Written, directed, produced and independently financed by Carin Smolinski, with an international cast and crew. She also plays Mrs. Roper.</p>
+        <ul class="nums">
+          <li><b>50</b><span>episodes</span></li>
+          <li><b>4</b><span>platforms licensed</span></li>
+          <li><b>5.3M+</b><span>TikTok views</span></li>
+        </ul>
+        <p class="win"><b>Winner</b> · Best Cinematography for Indiana Wilson, Apollo Awards, Los Angeles</p>
+      </div>
+    </article>
+    <div class="pair">
+      <article>
+        <h3>Butterfly Wings</h3>
+        <p class="sub">Short film, 2024 · writer, director, producer</p>
+        <p>Written, directed and produced by Carin, who also plays Miss Lulu.</p>
+        <p class="win"><b>Winner</b> · Best Director, Best First-Time Director, Best Actress</p>
+      </article>
+      <article>
+        <h3>Beneath Crimson Sails</h3>
+        <p class="sub">Vertical series, 2026 · co-executive producer and actress</p>
+        <p>Carin serves as a co-executive producer and plays Jenny. The production has received multiple festival recognitions, including at CVFF 2026.</p>
+      </article>
+    </div>
+    <h3 class="slate-h">The WEC Films slate</h3>
+    <ul class="jobs" data-behind></ul>
+    <div class="license">
+      <div>
+        <b>Distribution &amp; licensing</b>
+        <p>WEC Films welcomes conversations with streaming platforms, broadcasters, distributors and international content partners interested in original vertical microdramas.</p>
+      </div>
+      <a class="link" href="mailto:carinsmolinski@gmail.com?subject=Distribution%20%26%20licensing%20(WEC%20Films)">Licensing enquiries</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec speak" id="speaking">
+  <div class="inner">
+    <div class="copy">
+      <h2>Speaking</h2>
+      <p class="deck">At the forefront of the microdrama revolution.</p>
+      <p>As both a working vertical actress and independent producer, Carin offers a distinctive firsthand perspective on the rapidly evolving microdrama industry, from performance to independent financing to distribution.</p>
+      <a class="link" href="mailto:carinsmolinski@gmail.com?subject=Speaking%20enquiry">Speaking enquiries</a>
+    </div>
+    <div class="pinned" data-gallery>
+      <figure class="mag"><img src="assets/photos/panel-800.webp" srcset="assets/photos/panel-800.webp 800w, assets/photos/panel.webp 1152w" sizes="(max-width:900px) 62vw, 380px" data-full="assets/photos/panel.webp" alt="Carin speaking on a panel" loading="lazy"><figcaption>On the panel</figcaption></figure>
+      <figure class="card2"><img src="assets/photos/whistler-800.webp" srcset="assets/photos/whistler-400.webp 400w, assets/photos/whistler-800.webp 800w" sizes="(max-width:900px) 44vw, 240px" data-full="assets/photos/whistler.webp" alt="Whistler Film Festival speaker card" loading="lazy"><figcaption>Whistler Film Festival, 2026</figcaption></figure>
+    </div>
+  </div>
+  <div class="events">
+    <div class="next">
+      <h3>Upcoming</h3>
+      <ul>
+        <li><b>CMPA Prime Time 2027</b><span>Panelist · “Vertical Content: Smaller Screens, Bigger Potential”</span></li>
+        <li><b>MicroDramaFest, India 2027</b><span>International festival invitation</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Past appearances</h3>
+      <ul>
+        <li><b>Whistler Film Festival 2026</b><span>Panelist · “Navigating the Micro-Drama Revolution”</span></li>
+        <li><b>VertiCon Los Angeles</b><span>Industry speaker and participant, 2025 and 2026</span></li>
+        <li><b>LA Vertical Drama Market</b><span>Industry participation</span></li>
+        <li><b>Next Short Drama Forum</b><span>Industry participation</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="topics">
+    <div>
+      <h3>Speaking topics</h3>
+      <ul>
+        <li>The future of vertical microdramas</li>
+        <li>Independent production outside the platform model</li>
+        <li>Self-financing and distributing original microdramas</li>
+        <li>Mature women as romantic leads</li>
+        <li>Working as an actress in vertical drama</li>
+        <li>Ethical storytelling and safe sets</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec press" id="press">
+  <div class="head">
+    <h2>Press &amp; media</h2>
+    <p class="deck">In conversation about the future of microdrama.</p>
+  </div>
+  <ul class="tiles">
+    <li class="tile"><div class="face eoh"><p class="mast">Eyes on Hollywood<small>Cover story</small></p></div><span class="kind">Article · March 2026</span><b>“The Rise of Vertical Micro-Drama”</b></li>
+    <li class="tile"><div class="face bcb"><p class="mast">BCBusiness<small>Feature</small></p></div><span class="kind">Article</span><b>The entrepreneur behind WEC Films</b></li>
+    <li class="tile"><div class="face btv"><p class="mast">Behind the Verticals<small>Industry</small></p></div><span class="kind">Article</span><b>Industry coverage and interviews</b></li>
+    <li class="tile" data-gallery><div class="face"><img src="assets/photos/vertigals-800.webp" srcset="assets/photos/vertigals-400.webp 400w, assets/photos/vertigals-800.webp 800w" sizes="(max-width:700px) 100vw, (max-width:900px) 50vw, 400px" data-full="assets/photos/vertigals.webp" alt="Carin recording The VertiGals podcast at the LA Vertical Drama Market" style="--op:50% 35%" loading="lazy"></div><span class="kind">Podcast</span><b>The VertiGals</b><span>Indie vertical producing and distribution, recorded at the LA Vertical Drama Market</span></li>
+    <li class="tile" data-gallery><div class="face"><img src="assets/photos/vreach-800.webp" srcset="assets/photos/vreach-400.webp 400w, assets/photos/vreach-800.webp 800w" sizes="(max-width:700px) 100vw, (max-width:900px) 50vw, 400px" data-full="assets/photos/vreach.webp" alt="The Vertical Reach podcast card with Carin Smolinski" style="--op:50% 34%" loading="lazy"></div><span class="kind">Podcast · with Pauline Gray</span><b>The Vertical Reach</b><span>Episode 5, “The Indie Trailblazer Rewriting Vertical Drama’s Rules”</span></li>
+    <li class="tile"><div class="face bdb"><p class="mast">Breaking Down the Biz<small>with Seth Schachner</small></p></div><span class="kind">Podcast</span><b>Interview</b></li>
+  </ul>
+  <p class="kit">Media kit, biographies and high-resolution headshots on request. <a class="link" href="mailto:carinsmolinski@gmail.com?subject=Media%20kit%20request">Request the media kit</a></p>
+</section>
+
+<section class="sec awards" id="awards">
+  <div class="inner">
+    <h2>Awards</h2>
+    <div class="cols">
+      <div>
+        <h3>Her performances and direction</h3>
+        <ul>
+          <li><b>Best Matriarch</b><span>Vertical Drama Love Fan Awards</span><em>Nominee</em></li>
+          <li><b>Lady Regent</b><span>The Verties 2026</span><em>Nominee</em></li>
+          <li><b>Best Director</b><span>Butterfly Wings</span><em class="w">Winner</em></li>
+          <li><b>Best First-Time Director</b><span>Butterfly Wings</span><em class="w">Winner</em></li>
+          <li><b>Best Actress</b><span>Butterfly Wings · Vancouver Indie Short Fest</span><em class="w">Winner</em></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Her productions and collaborators</h3>
+        <ul>
+          <li><b>Apollo Awards, Los Angeles</b><span>Tides of Desire · Best Cinematography, Indiana Wilson</span><em class="w">Winner</em></li>
+          <li><b>Vertical Festival, Miami</b><span>Tides of Desire · Cinematography, Indiana Wilson</span><em>Recognition</em></li>
+          <li><b>CVFF 2026</b><span>Beneath Crimson Sails · multiple production recognitions</span><em>Recognition</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec credits" id="credits">
+  <div class="head">
+    <h2>Credits</h2>
+    <p>30 vertical drama series, plus shorts and a TV movie. <a class="link" href="assets/carin-smolinski-resume.pdf" download>Download the résumé</a></p>
+  </div>
+  <div class="list" data-list></div>
+</section>
+</main>
+
+<footer class="sec book" id="contact">
+  <div class="inner">
+    <div>
+      <h2>Let’s connect</h2>
+      <p class="who"><b>Carin Smolinski</b>, aka MicroDramaMama · Founder, WEC Films · Vancouver, British Columbia</p>
+      <a class="mail" href="mailto:carinsmolinski@gmail.com">carinsmolinski@gmail.com</a>
+      <ul class="asks" aria-label="Enquiry type">
+        <li><a href="mailto:carinsmolinski@gmail.com?subject=Acting%20%26%20casting">Acting &amp; casting</a></li>
+        <li><a href="mailto:carinsmolinski@gmail.com?subject=Distribution%20%26%20licensing">Distribution &amp; licensing</a></li>
+        <li><a href="mailto:carinsmolinski@gmail.com?subject=Speaking%20engagement">Speaking</a></li>
+        <li><a href="mailto:carinsmolinski@gmail.com?subject=Press%20%26%20media">Press &amp; media</a></li>
+        <li><a href="mailto:carinsmolinski@gmail.com?subject=Producing%20%26%20directing">Producing &amp; directing</a></li>
+        <li><a href="mailto:carinsmolinski@gmail.com?subject=Creative%20collaboration">Collaborations</a></li>
+      </ul>
+      <div class="links">
+        <a class="link white" href="https://www.instagram.com/carinsmolinski/" rel="noopener">Instagram</a>
+        <a class="link white" href="https://www.tiktok.com/@microdramama" rel="noopener">TikTok</a>
+        <a class="link white" href="https://www.imdb.com/name/nm16639668/" rel="noopener">IMDb</a>
+        <a class="link white" href="https://www.instagram.com/wec.films/" rel="noopener">WEC Films</a>
+      </div>
+    </div>
+    <figure class="scr2"><img src="assets/photos/cape-800.webp" srcset="assets/photos/cape-400.webp 400w, assets/photos/cape-800.webp 800w, assets/photos/cape.webp 1414w" sizes="(max-width:900px) 40vw, 420px" alt="Carin Smolinski in a white cape and pearls" loading="lazy"></figure>
+  </div>
+  <p class="colophon">&copy; 2026 Carin Smolinski <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Carin Smolinski's official site</span></p>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script src="assets/carin.js" defer></script>
+<script src="assets/picker.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+  let heroLive = true;
+
+  /* ---- The wall: side screens PLAY her scenes (muted); when a clip ends the screen changes channel to the next one ---- */
+  const CLIPS = ['carpet', 'cowgirl', 'lips', 'queen', 'gingham', 'bangs', 'fur', 'smile', 'whitehat', 'tiara'];
+  const tvs = [...document.querySelectorAll('.scr.tv')];
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const live = t => t.offsetParent !== null;
+  let ptr = 0;
+  const nextClip = () => { const used = tvs.map(t => t.dataset.clip);
+    for (let i = 0; i < CLIPS.length; i++) { const c = CLIPS[ptr++ % CLIPS.length]; if (!used.includes(c)) return c; } return CLIPS[0]; };
+  const load = (t, c) => { const v = t.querySelector('video'), p = `assets/video/wall/w-${c}`;
+    t.dataset.clip = c; v.poster = p + '.webp'; v.src = p + '.mp4'; t.querySelector('.ref img').src = p + '.webp'; };
+  const play = t => { const v = t.querySelector('video'); if (!v.getAttribute('src')) load(t, t.dataset.clip); v.play().catch(() => {}); };
+  const zap = t => { t.classList.remove('zap'); void t.offsetWidth; t.classList.add('zap');
+    setTimeout(() => { load(t, nextClip()); if (heroLive && !document.hidden) play(t); }, 110); };
+  if (!reduce && !saveData) {
+    ptr = CLIPS.indexOf('gingham');
+    tvs.forEach(t => t.querySelector('video').addEventListener('ended', () => setTimeout(() => zap(t), 300 + Math.random() * 900)));
+    setTimeout(() => tvs.filter(live).forEach((t, i) => setTimeout(() => heroLive && play(t), i * 420)), 1500);
+  }
+
+  /* ---- Outer pair: behind-the-camera stills crossfade ---- */
+  const BTS = ['directing', 'porch', 'script', 'monitor', 'sunset'];
+  const gals = [...document.querySelectorAll('.scr.gal')];
+  if (!reduce) { let g = 2;
+    BTS.forEach(p => { const i = new Image(); i.src = `assets/photos/${p}-400.webp`; });
+    setInterval(() => { if (!heroLive || document.hidden) return; const s = gals[g % gals.length]; if (!live(s)) return;
+      const [a, b] = s.querySelectorAll('.glass img'), on = a.classList.contains('on') ? a : b, off = on === a ? b : a;
+      const src = `assets/photos/${BTS[g++ % BTS.length]}-400.webp`; off.src = src; off.classList.add('on'); on.classList.remove('on'); s.querySelector('.ref img').src = src; }, 3400); }
+
+  /* ---- Atmosphere: a sparse drift of lit dust in the screens' light ---- */
+  const cv = document.querySelector('.motes');
+  if (!reduce && cv.getContext) {
+    const ctx = cv.getContext('2d'), spr = document.createElement('canvas'); spr.width = spr.height = 32;
+    const sc = spr.getContext('2d'), gr = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(236,240,255,1)'); gr.addColorStop(.25, 'rgba(220,228,255,.55)'); gr.addColorStop(1, 'rgba(220,228,255,0)');
+    sc.fillStyle = gr; sc.fillRect(0, 0, 32, 32);
+    let W = 0, H = 0, M = [], last = 0, raf = 0;
+    const mk = any => ({ x: Math.random() * W, y: any ? Math.random() * H : H + 12, r: 2.2 + Math.random() * 5, a: .14 + Math.random() * .36,
+      vx: (Math.random() - .5) * .14, vy: -(.05 + Math.random() * .17), p: Math.random() * 6.28, s: .006 + Math.random() * .014 });
+    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(30, Math.max(12, W * H / 45000))); while (M.length < n) M.push(mk(true)); M.length = n; };
+    const tick = t => { raf = 0; if (!heroLive || document.hidden) return; raf = requestAnimationFrame(tick);
+      const dt = Math.min(3, (t - (last || t)) / 16.7); last = t; ctx.clearRect(0, 0, W, H);
+      for (const m of M) { m.x += m.vx * dt; m.y += m.vy * dt; m.p += m.s * dt;
+        if (m.y < -12 || m.x < -12 || m.x > W + 12) Object.assign(m, mk(false));
+        const dx = (m.x - W / 2) / (W * .55), dy = (m.y - H * .42) / (H * .7), lit = Math.max(.2, 1 - Math.hypot(dx, dy) * .8);
+        ctx.globalAlpha = m.a * lit * (.5 + .5 * Math.sin(m.p)); ctx.drawImage(spr, m.x - m.r, m.y - m.r, m.r * 2, m.r * 2); } };
+    const go = () => { if (!raf && heroLive) { last = 0; raf = requestAnimationFrame(tick); } };
+    size(); addEventListener('resize', size); document.addEventListener('visibilitychange', go);
+    setTimeout(() => { cv.classList.add('on'); go(); }, 1400);
+    window.__motesGo = go;
+  }
+
+  /* ---- Hero in view: wall + dust run only while the hero is on screen ---- */
+  new IntersectionObserver(([e]) => { heroLive = e.isIntersecting;
+    tvs.forEach(t => { const v = t.querySelector('video'); if (!v.getAttribute('src')) return; heroLive ? live(t) && v.play().catch(() => {}) : v.pause(); });
+    if (heroLive && window.__motesGo) window.__motesGo(); }, { threshold: .05 }).observe(hero);
+
+  /* ---- Behind the camera slate ---- */
+  document.querySelector('[data-behind]').innerHTML = BEHIND.map(b => `<li><b>${esc(b.t)}</b><span>${esc(b.jobs)}</span><small>${esc(b.kind)}${b.note ? ' · ' + esc(b.note) : ''}</small></li>`).join('');
+
+  /* ---- Credits in balanced columns ---- */
+  const kindLabel = c => c.kind === 'Vertical series' ? '' : ' · ' + c.kind;
+  const rows = CREDITS.map(c => `<li><b>${esc(c.t)}</b><span>${c.bill ? `<em>${esc(c.bill)}</em>` : (c.role === 'Recurring' ? 'Recurring' : 'as ' + esc(c.role))}${c.y ? ' · ' + c.y : ''}${kindLabel(c)}</span></li>`);
+  const host = document.querySelector('[data-list]');
+  balanceCols(host, rows, innerWidth <= 700 ? 1 : innerWidth <= 900 ? 2 : 3);
+  if (innerWidth <= 700) { host.classList.add('clip'); const b = document.createElement('button'); b.type = 'button'; b.className = 'more-credits';
+    b.textContent = 'Show all credits'; b.onclick = () => { host.classList.remove('clip'); b.remove(); }; host.after(b); }
+
+  /* ---- Portraits drift at their own depths ---- */
+  const pars = [...document.querySelectorAll('[data-par]')];
+  if (!reduce && innerWidth > 700) { let t = false;
+    const move = () => { t = false; pars.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2;
+      el.style.transform = `translate3d(0, ${(c * el.dataset.par).toFixed(1)}px, 0)`; }); };
+    addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(move); } }, { passive: true }); move(); }
+});
+</script>
+<script>
+/* Sticky menu: the glass strip comes in once the hero has gone; the link for the section you're in gets the live dot.
+   Sections between two links count for the one above (Young Cowboy under About, credits under Awards). */
+(() => {
+  const bar = document.querySelector('.bar'), hero = document.querySelector('.hero'), links = [...bar.querySelectorAll('ul a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let tick = 0;
+  const navTick = () => { tick = 0; bar.classList.toggle('solid', scrollY > hero.offsetHeight - 70);
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    while (cur > -1 && links[cur].offsetParent === null) cur--;
+    links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  addEventListener('scroll', () => tick || (tick = requestAnimationFrame(navTick)), { passive: true });
+  addEventListener('resize', navTick); navTick();
+})();
+</script>
+</body>
+</html>
